@@ -1,0 +1,33 @@
+{
+  "release_review": "## Product Parliament 每日工作日志功能 - 版本复盘\n\n### 已完成内容\n- idea-to-spec、spec-to-tasks 两个核心 API 端点的真实 LLM 调用验证\n- DB 写入 idea、task、product_decision 共 3 条记录\n- 配置了 DeepSeek API 并验证 .env 加载正常\n\n### 未完成内容\n- task-to-coding-prompt、review-code-change、test-checklist、release-review 端点的闭环验证\n- 前端页面实现\n\n### 风险 / 已知问题\n- PowerShell 下中文乱码（GBK/UTF-8 编码问题），不影响数据存储\n- idea-to-spec 返回的 type 是 idea 而非 idea_asset，状态流转路由需注意区分\n\n### 后续建议\n- 将 M5 闭环验证的 3 条完整链路证据存入 Product Memory，作为下阶段开发的上下文基础\n\n### 测试清单 / 结果\n- LLM API 调用成功\n- DB 写入正常\n- check_db.py 输出可复核\n- .env 加载验证通过\n\n### 审查结论\n- M5 验证进行中，真实 LLM 链路已通，DB 持久化正常，API key 配置完成",
+  "completed_summary": [
+    "idea-to-spec 端点 LLM 调用验证通过",
+    "spec-to-tasks 端点 LLM 调用验证通过",
+    "DB 写入 idea、task、product_decision 共 3 条记录",
+    "DeepSeek API 配置完成，.env 加载验证正常"
+  ],
+  "remaining_work": [
+    "task-to-coding-prompt 端点闭环验证",
+    "review-code-change 端点闭环验证",
+    "test-checklist 端点闭环验证",
+    "release-review 端点闭环验证",
+    "前端页面实现"
+  ],
+  "risks": [
+    "PowerShell 下中文乱码（GBK/UTF-8 编码问题），不影响数据存储",
+    "idea-to-spec 返回的 type 是 idea 而非 idea_asset，状态流转路由需注意区分"
+  ],
+  "next_steps": [
+    "完成 task-to-coding-prompt、review-code-change、test-checklist、release-review 端点的闭环验证",
+    "实现前端页面",
+    "将 M5 闭环验证的 3 条完整链路证据存入 Product Memory"
+  ],
+  "memory_items": [
+    "M5 闭环验证的 3 条完整链路证据（idea-to-spec、spec-to-tasks、DB 写入记录）",
+    "DeepSeek API 配置与 .env 加载验证结果",
+    "中文乱码问题及影响范围",
+    "idea-to-spec 返回 type 为 idea 而非 idea_asset 的注意事项"
+  ],
+  "next_action": "建议把关键结论写入产品记忆",
+  "history_record_id": "0b3fa6e0-8cc2-489d-803c-94690e7db0f5"
+}

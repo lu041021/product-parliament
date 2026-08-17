@@ -1,0 +1,106 @@
+{
+  "schema_version": "same-model-benchmark-report-v2",
+  "report_status": "blocked_rerun",
+  "human_evaluation": "pending",
+  "experiment_goal": "Compare direct, fast, standard, and risk on the same model, corpus, context, and repetitions.",
+  "previous_partial_run_not_reused": true,
+  "previous_partial_run": {
+    "run_id": "7b9e93792bd540fe8d9c771dd8c68cbb",
+    "config_hash": "0062397d4498dbab09adc0fb325994e78b3da99079ebe52c65901870451234f1",
+    "records": 11,
+    "record_keys": [
+      "BM-001:direct:1",
+      "BM-001:direct:2",
+      "BM-001:direct:3",
+      "BM-001:fast:1",
+      "BM-001:fast:2",
+      "BM-001:fast:3",
+      "BM-001:standard:1",
+      "BM-001:standard:2",
+      "BM-001:standard:3",
+      "BM-001:risk:1",
+      "BM-001:risk:2"
+    ]
+  },
+  "configuration": {
+    "modes": ["direct", "fast", "standard", "risk"],
+    "repetitions": 3,
+    "planned_records": 360,
+    "model": "gpt-5.4-mini",
+    "provider_host": "www.right.codes",
+    "base_url_path": "/codex/v1",
+    "temperature": 0.2,
+    "harness_version": "same-model-harness-v2",
+    "api_key_configured": true,
+    "api_key_persisted_to_dotenv": false
+  },
+  "corpus": {
+    "file": "backend/benchmarks/benchmark_corpus_v1.json",
+    "sha256": "50ad3c9c90f35152c3f077b862d68cd313d6732cfe825ec6370455de59ee4dcd",
+    "case_count": 30,
+    "high_risk_case_count": 16
+  },
+  "pricing": {
+    "status": "available",
+    "currency": "USD",
+    "input_per_million": 0.3,
+    "output_per_million": 1.8,
+    "cache_hit_per_million": 0.0,
+    "cache_write_per_million": 0.03,
+    "effective_date": "2026-07-17",
+    "source": "User-provided Right Codes pricing; runner uses input/output rates."
+  },
+  "preflight": {
+    "backend_health_status": 200,
+    "models_status": 200,
+    "target_model_visible": true,
+    "balance_endpoint_status": 403,
+    "balance_status": "unknown",
+    "formal_run_allowed": false,
+    "blocker": "balance_status_unknown"
+  },
+  "smoke": {
+    "status": "complete",
+    "records": 4,
+    "external_calls": 11,
+    "record_status_counts": {
+      "success": 3,
+      "needs_review": 1,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "cost_measurement": "available",
+    "modes": {
+      "direct": {"calls": 1, "total_tokens": 346, "estimated_cost": 0.0004698, "latency_ms": 4640},
+      "fast": {"calls": 1, "total_tokens": 783, "estimated_cost": 0.0008979, "latency_ms": 18906, "status": "needs_review"},
+      "standard": {"calls": 4, "total_tokens": 5549, "estimated_cost": 0.0049542, "latency_ms": 31234},
+      "risk": {"calls": 5, "total_tokens": 7808, "estimated_cost": 0.0067434, "latency_ms": 43343}
+    }
+  },
+  "formal_run": {
+    "status": "not_started",
+    "completed_records": 0,
+    "failed_records": 0,
+    "blocked_records": 0,
+    "skipped_records": 0,
+    "unfinished_records": 0,
+    "external_calls": 0,
+    "reason": "Formal execution was stopped after preflight because provider balance could not be verified."
+  },
+  "cost_measurement": {
+    "status": "blocked",
+    "reason": "No complete 360-record run exists; smoke pricing is not a formal product cost comparison."
+  },
+  "decision_gate": {
+    "status": "insufficient_data",
+    "default_mode": "direct",
+    "product_conclusion": "blocked",
+    "reason": "The formal 360-record experiment did not start, and human evaluation remains pending."
+  },
+  "next_steps": [
+    "Confirm that the Right Codes account balance is sufficient for 360 records, or provide an official balance endpoint/response that can be verified without exposing credentials.",
+    "Run the formal benchmark with a new run_id and the temporary API environment only.",
+    "Generate the four-mode anonymous blind-review package after all 360 records reach terminal status."
+  ]
+}

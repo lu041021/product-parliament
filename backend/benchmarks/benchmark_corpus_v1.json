@@ -1,0 +1,9 @@
+{
+  "schema_version": "agent-parliament-benchmark-v1",
+  "description": "Thirty auditable decision cases assembled from the base and discriminating corpora.",
+  "sources": [
+    "corpus.json",
+    "discriminating_corpus.json",
+    "supplemental_corpus.json"
+  ]
+}

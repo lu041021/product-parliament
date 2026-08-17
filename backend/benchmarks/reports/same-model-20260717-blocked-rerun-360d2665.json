@@ -1,0 +1,71 @@
+{
+  "schema_version": "same-model-benchmark-report-v2",
+  "report_status": "blocked_partial",
+  "human_evaluation": "pending",
+  "experiment_goal": "Compare direct, fast, standard, and risk on the same model, corpus, context, and repetitions.",
+  "previous_partial_run_not_reused": true,
+  "run": {
+    "run_id": "360d2665b8d34770a43836ea40d38853",
+    "config_hash": "730ce9ed2814bbefa434e32c2ee6fe7e21e42b1ea3f559a566d98bba8f31adf2",
+    "planned_records": 360,
+    "terminal_records": 82,
+    "active_records": 0,
+    "unexecuted_records": 278,
+    "last_record_key": "BM-007:risk:1",
+    "blocked_reason": "benchmark stopped after 3 consecutive external failures of type timeout",
+    "resumable": true
+  },
+  "configuration": {
+    "modes": ["direct", "fast", "standard", "risk"],
+    "repetitions": 3,
+    "model": "gpt-5.4-mini",
+    "provider_host": "www.right.codes",
+    "base_url_path": "/codex/v1",
+    "temperature": 0.2,
+    "harness_version": "same-model-harness-v2",
+    "api_key_persisted_to_dotenv": false,
+    "corpus_sha256": "50ad3c9c90f35152c3f077b862d68cd313d6732cfe825ec6370455de59ee4dcd"
+  },
+  "execution": {
+    "record_status_counts": {
+      "success": 55,
+      "needs_review": 19,
+      "failed": 8,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "error_classification_counts": {
+      "none": 55,
+      "content_quality_failure": 19,
+      "timeout": 6,
+      "json_or_schema_failure": 2
+    },
+    "total_calls": 221,
+    "total_tokens": 303735,
+    "partial_estimated_cost_usd": 0.288843,
+    "formal_run_complete": false
+  },
+  "pricing": {
+    "status": "available",
+    "currency": "USD",
+    "input_per_million": 0.3,
+    "output_per_million": 1.8,
+    "effective_date": "2026-07-17",
+    "source": "User-provided Right Codes pricing; runner uses input/output rates."
+  },
+  "cost_measurement": {
+    "status": "blocked",
+    "reason": "The 360-record experiment stopped at 82 records; partial cost is not a complete mode comparison."
+  },
+  "decision_gate": {
+    "status": "insufficient_data",
+    "default_mode": "direct",
+    "product_conclusion": "blocked",
+    "reason": "The formal run is incomplete and human evaluation remains pending. Partial metrics must not be used to claim Agent Parliament superiority."
+  },
+  "next_steps": [
+    "Do not mix this run with the earlier 11-record partial run.",
+    "After the provider read-timeout condition is resolved, resume this checkpoint only if the same corpus, model, pricing, prompt, scorer, and harness configuration are preserved.",
+    "Generate the full report and anonymous blind-review package only after all 360 records have terminal status."
+  ]
+}

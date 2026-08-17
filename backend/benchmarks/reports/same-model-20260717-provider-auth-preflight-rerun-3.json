@@ -1,0 +1,64 @@
+{
+  "schema_version": "same-model-provider-auth-preflight-rerun-v3",
+  "status": "preflight_passed_resume_blocked",
+  "formal_run_id": "360d2665b8d34770a43836ea40d38853",
+  "configuration": {
+    "provider": "www.right.codes",
+    "model": "gpt-5.4-mini",
+    "base_url_path": "/codex/v1",
+    "api_key_configured": true,
+    "api_key_masked": "****a656",
+    "temperature": 0.2,
+    "timeout_seconds": 60,
+    "concurrency": 1,
+    "config_hash": "730ce9ed2814bbefa434e32c2ee6fe7e21e42b1ea3f559a566d98bba8f31adf2",
+    "corpus_sha256": "50ad3c9c90f35152c3f077b862d68cd313d6732cfe825ec6370455de59ee4dcd",
+    "prompt_version_match": true,
+    "scorer_version_match": true
+  },
+  "preflight": {
+    "status": "passed",
+    "case_id": "BM-001",
+    "modes": ["direct", "fast", "standard", "risk"],
+    "all_modes_terminal": true,
+    "provider_calls": 11,
+    "status_code_result": "all successful HTTP responses",
+    "error_classifications": {
+      "none": 3,
+      "content_quality_failure": 1
+    },
+    "timeout": false,
+    "json_parse_failure": false,
+    "unclassified_failure": false,
+    "standard_roles_authenticated": true,
+    "risk_roles_authenticated": true,
+    "total_tokens": 13982,
+    "estimated_cost": 0.0124791,
+    "cost_status": "available",
+    "product_history_written": false,
+    "temporary_output_only": true,
+    "records": [
+      {"mode": "direct", "status": "success", "total_calls": 1, "total_tokens": 331, "estimated_cost": 0.0004428},
+      {"mode": "fast", "status": "success", "total_calls": 1, "total_tokens": 687, "estimated_cost": 0.0007251},
+      {"mode": "standard", "status": "needs_review", "error_classification": "content_quality_failure", "total_calls": 4, "total_tokens": 4942, "estimated_cost": 0.0042771},
+      {"mode": "risk", "status": "success", "total_calls": 5, "total_tokens": 8022, "estimated_cost": 0.0070341}
+    ]
+  },
+  "resume": {
+    "started": true,
+    "previous_terminal_records_reused": 82,
+    "new_terminal_records": 60,
+    "completed_records": 142,
+    "remaining_records": 218,
+    "previous_11_record_partial_run_reused": false,
+    "stop_reason": "benchmark stopped after 3 consecutive external failures of type timeout",
+    "safe_to_continue_now": false,
+    "future_resume_allowed": true
+  },
+  "security": {
+    "dotenv_modified": false,
+    "authorization_header_persisted": false,
+    "full_api_key_persisted": false,
+    "old_reports_overwritten": false
+  }
+}

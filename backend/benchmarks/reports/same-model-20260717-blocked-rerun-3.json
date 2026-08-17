@@ -1,0 +1,62 @@
+{
+  "schema_version": "same-model-benchmark-blocked-rerun-v3",
+  "status": "blocked_partial",
+  "formal_run_id": "360d2665b8d34770a43836ea40d38853",
+  "blocked_reason": "benchmark stopped after 3 consecutive external failures of type timeout",
+  "preflight_status": "passed",
+  "configuration": {
+    "provider": "www.right.codes",
+    "model": "gpt-5.4-mini",
+    "base_url_path": "/codex/v1",
+    "temperature": 0.2,
+    "timeout_seconds": 60,
+    "concurrency": 1,
+    "config_hash": "730ce9ed2814bbefa434e32c2ee6fe7e21e42b1ea3f559a566d98bba8f31adf2",
+    "corpus_sha256": "50ad3c9c90f35152c3f077b862d68cd313d6732cfe825ec6370455de59ee4dcd"
+  },
+  "records": {
+    "planned": 360,
+    "completed": 142,
+    "new_in_this_resume": 60,
+    "remaining": 218,
+    "success": 89,
+    "needs_review": 38,
+    "failed": 15,
+    "active": 0,
+    "interrupted": 0,
+    "previous_11_record_partial_run_reused": false
+  },
+  "errors": {
+    "none": 89,
+    "content_quality_failure": 37,
+    "verifier_degraded": 1,
+    "json_or_schema_failure": 4,
+    "timeout": 11
+  },
+  "last_consecutive_timeout_records": [
+    {"record_key": "BM-012:standard:2", "role": "judge", "error_classification": "timeout"},
+    {"record_key": "BM-012:standard:3", "role": "judge", "error_classification": "timeout"},
+    {"record_key": "BM-012:risk:1", "role": "verifier", "error_classification": "timeout"}
+  ],
+  "usage": {
+    "total_calls": 386,
+    "total_tokens": 546210,
+    "estimated_cost": 0.5142705,
+    "cost_status": "blocked_for_complete_comparison",
+    "records_with_cost": 131,
+    "records_with_missing_cost": 11
+  },
+  "resume": {
+    "checkpoint_modified_by_resume": true,
+    "safe_to_resume_now": false,
+    "future_resume_allowed": true,
+    "default_mode": "direct",
+    "human_evaluation": "pending",
+    "product_conclusion_allowed": false
+  },
+  "security": {
+    "dotenv_modified": false,
+    "old_reports_overwritten": false,
+    "previous_11_record_partial_run_reused": false
+  }
+}

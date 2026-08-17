@@ -1,0 +1,90 @@
+{
+  "schema_version": "same-model-provider-auth-preflight-v1",
+  "status": "provider_auth_blocked",
+  "formal_run_id": "360d2665b8d34770a43836ea40d38853",
+  "configuration_audit": {
+    "current_process_temp_llm_env_present": false,
+    "current_process_effective_source": ".env",
+    "dotenv_override": false,
+    "dotenv_config_provider": "api.deepseek.com",
+    "dotenv_config_base_url_path": "/v1",
+    "dotenv_config_model": "deepseek-v4-flash",
+    "target_provider": "www.right.codes",
+    "target_base_url_path": "/codex/v1",
+    "target_model": "gpt-5.4-mini",
+    "target_api_key_masked": "****73c5",
+    "target_api_key_configured_for_previous_preflight": true,
+    "temperature": 0.2,
+    "timeout_seconds": 60,
+    "concurrency": 1,
+    "retry_policy": {
+      "network_timeout": 1,
+      "http_429": 1,
+      "json_parse": 1,
+      "non_retryable_http": 0
+    }
+  },
+  "authentication_chain_audit": {
+    "environment_precedence": "process environment overrides dotenv; dotenv is fallback",
+    "url_construction": "target base path is preserved and exactly one /chat/completions suffix is appended",
+    "observed_request_path": "/codex/v1/chat/completions",
+    "authorization_scheme": "Bearer",
+    "authorization_header_persisted": false,
+    "special_provider_header_requirement": "not established; no code-based special header exists",
+    "request_reached_expected_provider": true,
+    "product_runtime_modified": false,
+    "provider_role_auth_consistency": "direct, fast, standard, and risk use the same base client for this same-model run"
+  },
+  "direct_auth_validation": {
+    "status": "failed",
+    "mode": "direct",
+    "role": "direct",
+    "provider": "www.right.codes",
+    "model": "gpt-5.4-mini",
+    "status_code": 401,
+    "error_classification": "http_401",
+    "error_summary_redacted": "Upstream HTTP error: 401; provider rejected authentication",
+    "latency_ms": 389,
+    "token_usage": null,
+    "retry_count": 0,
+    "full_response_persisted": false
+  },
+  "root_cause": {
+    "classification": "provider_rejected_credential_or_authorization",
+    "code_configuration_bug_found": false,
+    "exact_subtype": "unknown_without_provider_diagnostics; likely invalid, expired, or not-authorized credential",
+    "model_permission_confirmed": false,
+    "balance_status": "unknown",
+    "automatic_credential_replacement_allowed": false
+  },
+  "four_mode_preflight": {
+    "status": "not_started_after_fail_fast",
+    "modes_executed": [
+      "direct"
+    ],
+    "modes_not_executed": [
+      "fast",
+      "standard",
+      "risk"
+    ],
+    "reason": "HTTP 401 is non-retryable; stop before additional provider calls"
+  },
+  "formal_run": {
+    "checkpoint": "backend/benchmark_output/same-model-20260717-full-gpt54/.checkpoint.json",
+    "planned_records": 360,
+    "completed_records": 82,
+    "unexecuted_records": 278,
+    "checkpoint_modified": false,
+    "old_11_record_partial_run_reused": false,
+    "safe_to_resume": false,
+    "default_mode": "direct"
+  },
+  "security": {
+    "dotenv_modified": false,
+    "api_key_written_to_repo": false,
+    "api_key_written_to_logs": false,
+    "api_key_written_to_command_arguments": false,
+    "temporary_credentials_cleaned": true
+  },
+  "next_action": "Obtain a refreshed or provider-confirmed credential through the existing secure temporary environment injection mechanism. Do not use the repository .env DeepSeek credential for this run. Repeat direct authentication validation, then the four-mode preflight, before considering resume."
+}

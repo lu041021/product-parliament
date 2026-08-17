@@ -1,0 +1,87 @@
+# Product Parliament MVP PRD
+
+## 产品概述
+Product Parliament 是一个面向个人开发者的轻量级产品需求整理与结构化输出工具。用户输入产品想法，系统自动生成结构化的 PRD（产品需求文档），并支持导出和版本管理。
+
+## MVP 范围
+- 用户输入产品想法（文本）
+- 系统调用 LLM 生成结构化 PRD（JSON 格式）
+- 展示生成的 PRD 内容（只读）
+- 支持复制 PRD 文本
+- 支持查看历史生成记录（最近 10 条）
+
+## 暂不做范围
+- 用户注册/登录/权限管理
+- 多用户协作
+- PRD 编辑/修改
+- 导出为 PDF/Word
+- 版本对比
+- 模板选择
+- 多语言支持
+
+## 页面设计
+### 1. 首页（输入页）
+- 文本输入框（支持多行）
+- 生成按钮
+- 状态：loading（生成中）、error（生成失败）、empty（首次进入）
+
+### 2. 结果页（展示页）
+- 展示生成的 PRD 内容（Markdown 渲染）
+- 复制按钮
+- 返回首页按钮
+- 状态：success（正常展示）、empty（无数据）、error（渲染失败）
+
+### 3. 历史记录页
+- 列表展示最近 10 条记录（标题、时间）
+- 点击查看详情
+- 状态：loading（加载中）、empty（无记录）、error（加载失败）
+
+## 后端接口
+### POST /api/prd/generate
+- 参数：{ "idea": string }
+- 校验：idea 非空，长度 <= 2000
+- 返回：{ "id": string, "title": string, "content": string }
+- 错误：400 参数错误，500 生成失败
+
+### GET /api/prd/history
+- 参数：无
+- 返回：[ { "id": string, "title": string, "created_at": string } ]
+- 错误：500 获取失败
+
+### GET /api/prd/:id
+- 参数：id
+- 返回：{ "id": string, "title": string, "content": string, "created_at": string }
+- 错误：404 不存在，500 获取失败
+
+## 数据变化
+- 新增表：prd_records（id, title, content, created_at）
+- 新增表：prd_history（id, title, created_at）
+- 数据存储：SQLite（本地开发）
+
+## 状态设计
+- loading：生成中、加载历史记录时显示 spinner
+- success：正常展示数据
+- empty：无历史记录时显示提示文字
+- error：网络错误或服务端错误时显示错误信息及重试按钮
+- permission denied：暂不涉及
+
+## 验收标准
+1. 用户输入想法后点击生成，能正常返回 PRD
+2. 生成的 PRD 内容完整（包含标题、描述、范围等）
+3. 复制按钮可正常复制内容
+4. 历史记录列表正常展示最近 10 条
+5. 点击历史记录可查看详情
+6. 所有接口有参数校验和友好错误提示
+7. 所有页面有 loading/empty/error 状态
+
+## 风险
+1. LLM 生成质量不稳定，可能导致 PRD 格式错误
+2. 生成时间较长（>5秒），需优化用户体验
+3. 历史记录仅本地存储，重启丢失
+
+## 推荐开发顺序
+1. 后端：数据库表创建 + 生成接口 + 历史接口
+2. 前端：首页输入框 + 生成按钮 + loading 状态
+3. 前端：结果页展示 + 复制功能
+4. 前端：历史记录页 + 详情页
+5. 联调测试 + 错误处理完善

@@ -1,0 +1,60 @@
+{
+  "schema_version": "same-model-provider-auth-preflight-rerun-v2",
+  "status": "provider_auth_blocked",
+  "failure_stage": "configuration_preflight",
+  "failure_role": null,
+  "error_classification": "temporary_credentials_not_available",
+  "error_summary_redacted": "No target provider credentials were present in the current process environment; no provider request was made.",
+  "expected_provider": "www.right.codes",
+  "expected_model": "gpt-5.4-mini",
+  "expected_base_url_path": "/codex/v1",
+  "api_key_configured": false,
+  "api_key_masked": "unavailable",
+  "configuration_match": {
+    "provider": "not_verified",
+    "model": "not_verified",
+    "base_url": "not_verified",
+    "temperature": "not_reached",
+    "timeout": "not_reached",
+    "prompt_version": "not_reached",
+    "scorer_version": "not_reached",
+    "corpus_hash": "not_reached"
+  },
+  "four_mode_preflight": {
+    "status": "not_started",
+    "modes_executed": [],
+    "modes_not_executed": [
+      "direct",
+      "fast",
+      "standard",
+      "risk"
+    ],
+    "provider_calls": 0,
+    "product_history_written": false,
+    "temporary_output_only": true
+  },
+  "formal_run": {
+    "run_id": "360d2665b8d34770a43836ea40d38853",
+    "checkpoint": "backend/benchmark_output/same-model-20260717-full-gpt54/.checkpoint.json",
+    "planned_records": 360,
+    "completed_records": 82,
+    "remaining_records": 278,
+    "active_record": false,
+    "interrupted_records": 0,
+    "previous_11_record_partial_run_reused": false,
+    "checkpoint_modified": false,
+    "safe_to_resume": false,
+    "default_mode": "direct"
+  },
+  "resume_decision": {
+    "allowed": false,
+    "reason": "Inject the repaired credential into the current process through the temporary environment mechanism, validate the exact provider/model/base URL, then run the serial four-mode preflight. Do not use .env fallback."
+  },
+  "security": {
+    "dotenv_modified_in_this_attempt": false,
+    "checkpoint_modified": false,
+    "prior_reports_overwritten": false,
+    "full_api_key_persisted": false,
+    "authorization_header_persisted": false
+  }
+}

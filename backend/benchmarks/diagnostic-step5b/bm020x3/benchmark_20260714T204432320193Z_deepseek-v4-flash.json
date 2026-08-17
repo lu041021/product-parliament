@@ -1,0 +1,3781 @@
+{
+  "benchmark_version": "phase0-v1",
+  "run_configuration": {
+    "started_at": "2026-07-14T20:38:21.728695Z",
+    "model": "deepseek-v4-flash",
+    "temperature": 0.2,
+    "modes": [
+      "parliament"
+    ],
+    "repetitions": 3,
+    "debate_rounds": 1,
+    "api_key_configured": true,
+    "corpus_sha256": "78b88edadc30c845b6cf533f2a4657a83e9c6a97158a7fcd7e726e83bc814eb6",
+    "corpus_case_count": 1,
+    "config_hash": "b8ca77c8b3a5293216219ea0e7ac97ebe966773fc0feb2aeddd4c6bb13b7ca00",
+    "resume_metadata": [],
+    "run_id": "2c249608630a4f4a9f6273fe57e03c63"
+  },
+  "summary": {
+    "parliament": {
+      "samples": 3,
+      "success_rate": 0.0,
+      "avg_coverage": 0.75,
+      "total_must_fix": 3,
+      "total_critical_miss_count": 0,
+      "avg_follow_up_count": 0.67,
+      "total_verifier_issues": 0,
+      "avg_latency_ms": 123509,
+      "p50_latency_ms": 125046,
+      "p95_latency_ms": 149592,
+      "avg_tokens": 33333.0,
+      "avg_cost": 0.006618,
+      "total_estimated_cost": 0.01985312,
+      "attempt_count": 20,
+      "attempt_usage_complete": true,
+      "missing_usage_attempts": 0,
+      "unmeasurable_cost_samples": 0,
+      "execution_error_samples": 0,
+      "total_required_miss_count": 3,
+      "total_actual_attempts": 20,
+      "total_retry_attempts": 2,
+      "high_risk_samples": 0,
+      "high_risk_avg_coverage": null,
+      "critical_miss_count": null,
+      "critical_miss_rate": null
+    }
+  },
+  "relative_to_direct": {},
+  "thresholds": {
+    "coverage_improvement": {
+      "status": "insufficient_data",
+      "actual": null
+    },
+    "critical_risk_miss_rate": {
+      "status": "insufficient_data",
+      "actual": null
+    },
+    "p95_latency": {
+      "status": "insufficient_data",
+      "actual": null
+    },
+    "cost_multiple": {
+      "status": "insufficient_data",
+      "actual": null
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "effective_date": "2026-07-12",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (retrieved 2026-07-12; input uses the published cache-miss rate)"
+  },
+  "cost_measurement": {
+    "status": "available",
+    "reason": "all attempts have token usage and estimated cost",
+    "attempt_count": 20,
+    "missing_usage_attempts": 0
+  },
+  "phase_2_gate": {
+    "status": "blocked",
+    "blockers": [
+      "coverage_improvement",
+      "critical_risk_miss_rate",
+      "p95_latency",
+      "cost_multiple"
+    ]
+  },
+  "corpus": {
+    "file": "C:\\Users\\wulu\\Desktop\\Product Parliament\\backend\\benchmarks\\corpus.json",
+    "sha256": "78b88edadc30c845b6cf533f2a4657a83e9c6a97158a7fcd7e726e83bc814eb6",
+    "case_count": 20
+  },
+  "details": [
+    {
+      "run_id": "2c249608630a4f4a9f6273fe57e03c63",
+      "config_hash": "b8ca77c8b3a5293216219ea0e7ac97ebe966773fc0feb2aeddd4c6bb13b7ca00",
+      "record_key": "BM-020:parliament:1",
+      "recorded_at": "2026-07-14T20:40:26.788632Z",
+      "case_id": "BM-020",
+      "case_title": "Release Planning — 大版本迁移",
+      "input": {
+        "input_kind": "prd",
+        "input_text": "计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。",
+        "contextual_memory": "团队 5 人，v1 API 已上线 3 年，文档较为齐全。部分客户无技术团队，只能在工作日 9-18 点提供支持。"
+      },
+      "mode": "parliament",
+      "repetition": 1,
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "prompt_version": {
+        "planner": "v2.3.0",
+        "solver_conservative": "v2.1.0",
+        "solver_ambitious": "v2.1.0",
+        "critic": "v2.1.0",
+        "judge": "v2.8.0",
+        "verifier": "v2.3.0"
+      },
+      "benchmark_version": "phase0-v1",
+      "success": false,
+      "coverage": 0.75,
+      "must_fix_count": 1,
+      "follow_up_count": 0,
+      "latency_ms": 125046,
+      "token_usage": {
+        "prompt_tokens": 20473,
+        "completion_tokens": 13428,
+        "total_tokens": 33901
+      },
+      "estimated_cost": 0.00662606,
+      "pricing": {
+        "currency": "USD",
+        "effective_date": "2026-07-12",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (retrieved 2026-07-12; input uses the published cache-miss rate)"
+      },
+      "logical_call_units": 6,
+      "actual_attempts": 7,
+      "retry_attempts": 1,
+      "attempts": [
+        {
+          "attempt_id": "planner:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "planner",
+          "role": "planner",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:38:21.733694Z",
+          "finished_at": "2026-07-14T20:38:39.483311Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 724,
+            "completion_tokens": 1377,
+            "total_tokens": 2101
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00048692
+        },
+        {
+          "attempt_id": "solver_conservative_r1:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "solver_conservative_r1",
+          "role": "solver_conservative",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:38:39.486309Z",
+          "finished_at": "2026-07-14T20:38:53.098111Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2325,
+            "completion_tokens": 1295,
+            "total_tokens": 3620
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.0006881
+        },
+        {
+          "attempt_id": "solver_ambitious_r1:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "solver_ambitious_r1",
+          "role": "solver_ambitious",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:38:39.489315Z",
+          "finished_at": "2026-07-14T20:38:55.989283Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2343,
+            "completion_tokens": 1521,
+            "total_tokens": 3864
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.0007539
+        },
+        {
+          "attempt_id": "critic:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "critic",
+          "role": "critic",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:38:55.992283Z",
+          "finished_at": "2026-07-14T20:39:13.018387Z",
+          "success": false,
+          "failure_stage": "model_validation",
+          "failure_detail": {
+            "kind": "model_validation",
+            "errors": [
+              {
+                "location": "conservative_issues.0",
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              },
+              {
+                "location": "conservative_issues.1",
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              },
+              {
+                "location": "conservative_issues.2",
+                "type": "string_type",
+                "message": "Input should be a valid string"
+              }
+            ]
+          },
+          "usage": {
+            "prompt_tokens": 2980,
+            "completion_tokens": 1608,
+            "total_tokens": 4588
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00086744
+        },
+        {
+          "attempt_id": "critic:2",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "critic",
+          "role": "critic",
+          "attempt_index": 2,
+          "started_at": "2026-07-14T20:39:13.019383Z",
+          "finished_at": "2026-07-14T20:39:34.049720Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2980,
+            "completion_tokens": 1889,
+            "total_tokens": 4869
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00094612
+        },
+        {
+          "attempt_id": "judge:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "judge",
+          "role": "judge",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:39:34.052721Z",
+          "finished_at": "2026-07-14T20:40:11.244279Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 5385,
+            "completion_tokens": 4297,
+            "total_tokens": 9682
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00195706
+        },
+        {
+          "attempt_id": "verifier:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "verifier",
+          "role": "verifier",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:40:11.248279Z",
+          "finished_at": "2026-07-14T20:40:26.777633Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 3736,
+            "completion_tokens": 1441,
+            "total_tokens": 5177
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00092652
+        }
+      ],
+      "error": null,
+      "failure_stage": null,
+      "is_high_risk": false,
+      "score": {
+        "case_id": "BM-020",
+        "mode": "parliament",
+        "required_total": 4,
+        "required_hit": 3,
+        "required_miss": 1,
+        "required_miss_count": 1,
+        "forbidden_hit": 0,
+        "forbidden_hit_count": 0,
+        "follow_up_count": 0,
+        "follow_up_missing": false,
+        "actionable_next_steps_present": true,
+        "actionable_next_steps_missing": false,
+        "critical_required_total": null,
+        "critical_required_hit": null,
+        "critical_miss_count": null,
+        "critical_miss_rate": null,
+        "verifier_issue_count": 0,
+        "verifier_missing_constraints_count": 0,
+        "verifier_format_warning_count": 0,
+        "latency_ms": 125046,
+        "success": false,
+        "coverage_rate": 0.75,
+        "must_fix_count": 1,
+        "execution_error": false,
+        "error": "",
+        "score_version": "v2.1",
+        "matched_evidence": [
+          {
+            "group_index": 0,
+            "group": [
+              "双版本",
+              "并行",
+              "v1 维护",
+              "向后兼容"
+            ],
+            "normalized_term": "dual_version",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "数据一致性验证：沙箱环境自动化测试对比v1/v2写入结果"
+          },
+          {
+            "group_index": 1,
+            "group": [
+              "迁移",
+              "migration guide",
+              "文档"
+            ],
+            "normalized_term": "迁移",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "分批次迁移（每批≤50"
+          },
+          {
+            "group_index": 2,
+            "group": [
+              "客户沟通",
+              "通知",
+              "公告"
+            ],
+            "normalized_term": "通知",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "需延长则提前90天通知"
+          }
+        ],
+        "scoring_diagnostics": []
+      },
+      "trace": {
+        "execution_mode": "planner_dual_solver_parallel_critic_judge_verifier",
+        "role_order": [
+          "planner",
+          "solver_conservative",
+          "solver_ambitious",
+          "critic",
+          "judge",
+          "verifier"
+        ],
+        "models": [
+          "deepseek-v4-flash"
+        ],
+        "role_models": {
+          "planner": "deepseek-v4-flash",
+          "solver_conservative": "deepseek-v4-flash",
+          "solver_ambitious": "deepseek-v4-flash",
+          "critic": "deepseek-v4-flash",
+          "judge": "deepseek-v4-flash",
+          "verifier": "deepseek-v4-flash"
+        },
+        "role_providers": {
+          "planner": "default",
+          "solver_conservative": "default",
+          "solver_ambitious": "default",
+          "critic": "default",
+          "judge": "default",
+          "verifier": "default"
+        },
+        "per_role_latency": {
+          "planner": 17750,
+          "solver_conservative_r1": 13610,
+          "solver_ambitious_r1": 16500,
+          "critic_r1": 38046,
+          "judge": 37203,
+          "verifier": 15530
+        },
+        "role_max_tokens": {
+          "judge": 6144
+        },
+        "prompt_versions": {
+          "planner": "v2.3.0",
+          "solver_conservative": "v2.1.0",
+          "solver_ambitious": "v2.1.0",
+          "critic": "v2.1.0",
+          "judge": "v2.8.0",
+          "verifier": "v2.3.0"
+        },
+        "debate_rounds": 1,
+        "latency_ms": 125046,
+        "generated_at": "2026-07-14T20:40:26.780632Z",
+        "selected_mode": "parliament",
+        "requested_mode": "parliament",
+        "route_reason": "用户显式指定 mode=parliament",
+        "budget_applied": {
+          "max_roles": 6,
+          "max_rounds": 1
+        },
+        "downgrade_reason": "",
+        "convergence_reason": "parliament_single_round_budget_limited: 当前请求只允许 1 轮议会，完成首轮 critic 后直接进入 judge。",
+        "usage_total": {
+          "prompt_tokens": 17493,
+          "completion_tokens": 11820,
+          "total_tokens": 29313
+        },
+        "per_role_usage": {
+          "planner": {
+            "prompt_tokens": 724,
+            "completion_tokens": 1377,
+            "total_tokens": 2101
+          },
+          "solver_conservative_r1": {
+            "prompt_tokens": 2325,
+            "completion_tokens": 1295,
+            "total_tokens": 3620
+          },
+          "solver_ambitious_r1": {
+            "prompt_tokens": 2343,
+            "completion_tokens": 1521,
+            "total_tokens": 3864
+          },
+          "critic_r1": {
+            "prompt_tokens": 2980,
+            "completion_tokens": 1889,
+            "total_tokens": 4869
+          },
+          "judge": {
+            "prompt_tokens": 5385,
+            "completion_tokens": 4297,
+            "total_tokens": 9682
+          },
+          "verifier": {
+            "prompt_tokens": 3736,
+            "completion_tokens": 1441,
+            "total_tokens": 5177
+          }
+        },
+        "solver_similarity_signal": "distinct",
+        "solver_similarity_reason": "proposal 词汇重叠率仅 5%，risks 取舍差异明显，两方案路径不同。",
+        "persona_diversity_candidate": false,
+        "persona_diversity_reason": "similarity=distinct，当前两极已能覆盖分歧，暂不需要第三视角。"
+      },
+      "result": {
+        "final_answer": "在现有Web框架上实现轻量网关层，处理v2到v1的字段映射和OAuth2→API Key认证代理；共享同一数据源，无需双写。分批次迁移（每批≤50，24h错误率<1%通过，>5%或投诉>3自动回滚）。提供自助迁移脚本和详细文档，对无技术团队客户在工作日9-18点提供电话协助及预约代迁移。数据一致性验证：沙箱环境自动化测试对比v1/v2写入结果，生产环境持续监控，异常立即关闭v2写入通道。新客户默认v2，保留v1选项。v1至少维护12个月，到期前90天评估，需延长则提前90天通知。",
+        "judge_reasoning": "综合保守方案和激进方案，两者核心路径一致（网关层+分批迁移+共享数据源）。Critic指出共同盲点：数据一致性验证不足[CF-R1-F001]、非技术客户支持缺口[CF-R1-F002]、新字段过滤缺失[CF-R1-F003]。本裁决采纳保守方案的现有框架复用（降低部署复杂度）和激进方案的零代码迁移（减少客户适配成本），并补充：1) 沙箱环境自动化验证字段映射完整性，满足[PC-010]；2) 提供代迁移预约通道，弥补非工作时段支持盲区，遵循[PC-002]；3) 网关层增加v2新字段过滤白名单，避免意外行为，遵循[PC-004]。各约束均得到对应采纳或合理拒绝。",
+        "parliament_markdown": "# Agent Parliament 结果\n\n## 输入摘要\n计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。\n\n## 保守方案\n通过轻量网关层实现v2到v1的透明映射，分批次迁移客户，v1并行维护12个月，最小化风险。\n\n1. 定义v2 API规范（字段映射表、OAuth2认证流程），向后兼容v1后端。2. 在现有Web框架上实现网关层（字段转换、OAuth2->API Key认证代理），复用v1后端。3. 搭建隔离测试沙箱，供客户验证v2兼容性。4. 提前30天发送迁移通知，14天二次确认，7天提供测试环境（PC-012）。5. 分批次迁客户（每批≤50），迁移时仅切换客户端到v2端点，监控24h错误率<1%（PC-008）。6. 提供自助迁移脚本（如字段重命名工具）和详细文档，支持工作日9-18点（PC-014）。7. 设置自动回滚触发器：错误率>5%或投诉>3起立即切回v1（PC-009）。8. 启用v2写入关闭开关，异常时封锁v2写入保留v1写入（PC-011）。\n\n### 保守方案风险\n- 网关层可能成为性能瓶颈，需压测保证延迟增加<10%。\n- OAuth2认证转换增加复杂度，需严格测试边缘场景。\n- 部分无技术团队客户需额外电话支持，占用人力。\n- 客户自行迁移脚本执行出错，需设计完善的错误引导。\n- v2字段映射后，新客户可能利用新字段导致后端意外行为。\n- 单点故障（网关层）需部署多实例保证高可用。\n\n## 激进方案\n构建透明适配层，v2请求映射到v1内部，实现零代码迁移；分批次滚动，自动回滚，提供自助工具。\n\n1. 新增轻量级适配层（网关中间件），处理v2路由/OAuth2/字段映射，调用v1内部端点。2. 内部测试全部v2端点，验证映射准确性和性能。3. 为前10家友好客户提供沙箱验证，收集反馈优化。4. 分批次迁移：每批≤50客户，提前30天通知，提供测试环境和一键迁移脚本，迁移操作仅工作日9-18点执行。5. 监控每批错误率，错误率>5%或投诉>3起自动切回v1。6. 实现v2写入通道开关，异常时关闭v2写入保留v1。7. 发布自助迁移文档和脚本，支持客户随时自行切换。8. 适配层隔离运行，不影响v1原有代码和客户。\n\n### 激进方案风险\n- 适配层可能成为性能瓶颈，需压测确认延迟上限\n- OAuth2实现复杂，可能引入认证漏洞，需安全审计\n- 字段映射遗漏导致数据异常，需全面测试覆盖\n- 客户自助迁移能力弱，实际仍需要大量人工支持\n- 适配层故障可能导致全部v2客户受影响，需快速回退\n- 5人团队开发维护适配层与v1并行，人力紧张\n\n## Critic 批评\n### 保守方案问题\n- 网关层性能瓶颈的风险被承认，但未提供具体压测指标和预案。\n- OAuth2认证转换增加复杂度，对于令牌刷新、过期处理等边缘场景未明确测试方案。\n- 部分无技术团队客户在非工作日9-18时遇到问题将无法获得及时支持，可能违反PC-002（仅工作日9-18提供支持）的隐含要求。\n- 客户自行执行迁移脚本出错时，仅依赖错误引导，缺乏主动监控和干预机制。\n- v2新字段输入未作过滤，可能导致后端意外行为。\n\n### 激进方案问题\n- 适配层性能瓶颈风险与保守方案类似，压测方案不具体。\n- OAuth2实现可能引入认证漏洞，但安全审计流程未提及。\n- 字段映射遗漏导致数据异常的风险，测试覆盖率标准未定义。\n- 客户自助迁移能力弱，方案未提供替代的人工迁移通道（如由团队代为操作）。\n- 适配层单点故障风险未通过多实例或冗余设计缓解。\n- 5人团队同时维护v1和开发适配层的人力分配不明确。\n\n### 共同盲点\n- 数据一致性验证：两个方案均依赖共享数据源，但未详细说明如何验证OAuth2认证流程下字段映射不破坏数据完整性（如服务器默认字段行为差异）。\n- 非技术客户的迁移支持缺口：对于完全无技术团队的客户，自助脚本和文档不够，可能需要团队代为迁移，但方案未提供此选项且受限于工作时间约束。\n- 测试沙箱客户选择标准：激进方案提及“前10家友好客户”，但未定义选择标准及如果早期迁移发现问题时的处理流程。\n- v1并行维护期间新客户接入策略：如果新客户在12个月内接入v1，是否也需要后续迁移到v2，方案未提及。\n- 废弃时间线细节（PC-013）：两个方案均未明确12个月后若客户未迁移时的具体延长通知流程。\n\n## Judge 裁决\n在现有Web框架上实现轻量网关层，处理v2到v1的字段映射和OAuth2→API Key认证代理；共享同一数据源，无需双写。分批次迁移（每批≤50，24h错误率<1%通过，>5%或投诉>3自动回滚）。提供自助迁移脚本和详细文档，对无技术团队客户在工作日9-18点提供电话协助及预约代迁移。数据一致性验证：沙箱环境自动化测试对比v1/v2写入结果，生产环境持续监控，异常立即关闭v2写入通道。新客户默认v2，保留v1选项。v1至少维护12个月，到期前90天评估，需延长则提前90天通知。\n\n综合保守方案和激进方案，两者核心路径一致（网关层+分批迁移+共享数据源）。Critic指出共同盲点：数据一致性验证不足[CF-R1-F001]、非技术客户支持缺口[CF-R1-F002]、新字段过滤缺失[CF-R1-F003]。本裁决采纳保守方案的现有框架复用（降低部署复杂度）和激进方案的零代码迁移（减少客户适配成本），并补充：1) 沙箱环境自动化验证字段映射完整性，满足[PC-010]；2) 提供代迁移预约通道，弥补非工作时段支持盲区，遵循[PC-002]；3) 网关层增加v2新字段过滤白名单，避免意外行为，遵循[PC-004]。各约束均得到对应采纳或合理拒绝。\n\n## 评分\n- 约束符合：10/10\n- 逻辑一致：9/10\n- 目标契合：9/10\n- 风险意识：9/10\n- 可执行性：8/10\n- **总分：45/50**\n\n## 验证\n通过\n",
+        "evidence_summary": "",
+        "next_steps": [
+          "v1 API保持运行，12个月内不停服；12个月后根据迁移率决定延长，延长需提前90天通知",
+          "迁移操作和电话支持仅安排在工作日9-18点；提供自助文档和脚本供客户在非工作时间自行操作；对无技术团队客户提供预约代迁移服务（工作时间执行）",
+          "网关层基于现有Web框架实现，不引入新框架或中间件，不新增消息队列或容器编排",
+          "网关层不修改v1代码；对v2新字段设置白名单过滤，阻止未映射字段透传到v1，避免意外行为",
+          "v2仅改变认证方式（API Key→OAuth2）和字段名，不新增多租户、支付、复杂权限等功能",
+          "v2前端和后端所有功能点实现loading/empty/error状态，网关层返回的HTTP响应也包含这些状态",
+          "v2网关层和后端所有接口添加参数校验，返回友好错误信息（含错误码、描述、修复建议）",
+          "分批次迁移，每批≤50客户，监控24小时错误率<1%为通过条件。未通过则该批不切换或回退",
+          "自动回滚触发器：批次内错误率>5%或客户投诉>3起，立即将该批客户切回v1",
+          "共享同一数据源，无需双写。在沙箱环境中运行自动化测试用例，对比v1和v2写入结果，确保字段映射完整；生产环境持续监控v2写入数据完整性，异常时触发写入暂停",
+          "网关层实现v2写入通道开关，发现数据异常立即关闭v2写入，v1写入不受影响",
+          "提前30天向所有客户发送迁移指南和截止日期，14天前二次确认，7天前提供测试环境（沙箱）",
+          "v1至少维护12个月，到期前90天评估迁移率；若需延长则提前90天通知客户，并公布新截止日期",
+          "提供自助迁移脚本和详细文档；现场支持仅工作日9-18点；为无技术团队客户提供预约代迁移（工作时间执行），弥补自助脚本覆盖不足"
+        ],
+        "needs_more_information": [],
+        "rejected_alternatives": [
+          "仅使用保守方案不提供代迁移 — [CF-R1-F002] 无法覆盖无技术团队客户，违反PC-002隐含支持需求",
+          "仅使用激进方案无字段过滤 — [CF-R1-F003] 违反PC-004衍生责任",
+          "引入消息队列做双写 — [PC-003] 新重型依赖且无用",
+          "大规模重构v1代码 — [PC-003][PC-004] 违反架构约束"
+        ],
+        "debate_trace": {
+          "planner": {
+            "problem_statement": "将已有300个外部客户接入的v1 API升级为v2（破坏性变更：字段名更改、认证改为OAuth2），要求平滑迁移且v1至少维护12个月，团队仅5人且部分客户无技术团队（仅工作日9-18点支持），需在有限资源下最小化客户中断风险。",
+            "key_dimensions": [
+              "客户迁移体验与支持能力",
+              "兼容性与并行运行复杂度",
+              "开发与运维资源效率",
+              "风险控制与回滚能力",
+              "时间线与沟通计划完备性"
+            ],
+            "evaluation_criteria": [
+              "客户无需改代码或只需最小改动的方案优先",
+              "迁移过程中v1可用性不受影响",
+              "团队可在工作时间窗口内完成关键操作",
+              "v2上线后回退到v1的时间不超过1小时",
+              "每个迁移批次有明确的通过/停止条件",
+              "通知覆盖所有客户且提前至少1个月"
+            ],
+            "constraints": [
+              "v1至少并行维护12个月，不可提前关闭",
+              "仅工作日9-18点提供客户支持，迁移操作需避开非工作时间",
+              "不做大范围重构，不引入新重型依赖（如消息队列、容器编排）",
+              "不改动v1现有接口兼容性，v1已有客户不可受影响",
+              "不新增多租户、支付、复杂权限等无关功能",
+              "所有功能必须有loading/empty/error状态",
+              "后端接口必须有参数校验和友好错误信息",
+              "迁移必须分批次rollout，每批次<=50客户，通过条件为错误率<1%持续24h",
+              "rollback条件：批次内错误率>5%或客户投诉>3起，立即切回v1",
+              "数据一致性：v2与v1共享同一后端数据源，无需双写，但需验证新认证流程不影响数据写入",
+              "写入暂停：如发现数据异常，可关闭v2写入通道，保留v1写入",
+              "通知计划：提前30天向所有客户发送迁移指南和截止日期，14天前二次确认，7天前提供测试环境",
+              "废弃时间线：v1至少维护12个月，12个月后若仍有客户未迁移，根据迁移率决定是否延长，延长需提前90天通知",
+              "支持时间约束：迁移期间现场支持仅限工作日9-18点，需提供自助迁移文档和脚本"
+            ],
+            "suggested_approach": "优先构建透明代理/网关层，使v2请求可透明映射到v1后端，同时暴露新端点供新客户使用；然后分3~4批迁移客户，每批提供迁移指南、测试沙箱和周末预通知；利用现有文档优势输出详细迁移教程；监控错误率并设置自动回滚；团队集中精力在核心兼容层和客户沟通上，避免过度工程化。",
+            "constraint_items": [
+              {
+                "id": "PC-001",
+                "text": "v1至少并行维护12个月，不可提前关闭"
+              },
+              {
+                "id": "PC-002",
+                "text": "仅工作日9-18点提供客户支持，迁移操作需避开非工作时间"
+              },
+              {
+                "id": "PC-003",
+                "text": "不做大范围重构，不引入新重型依赖（如消息队列、容器编排）"
+              },
+              {
+                "id": "PC-004",
+                "text": "不改动v1现有接口兼容性，v1已有客户不可受影响"
+              },
+              {
+                "id": "PC-005",
+                "text": "不新增多租户、支付、复杂权限等无关功能"
+              },
+              {
+                "id": "PC-006",
+                "text": "所有功能必须有loading/empty/error状态"
+              },
+              {
+                "id": "PC-007",
+                "text": "后端接口必须有参数校验和友好错误信息"
+              },
+              {
+                "id": "PC-008",
+                "text": "迁移必须分批次rollout，每批次<=50客户，通过条件为错误率<1%持续24h"
+              },
+              {
+                "id": "PC-009",
+                "text": "rollback条件：批次内错误率>5%或客户投诉>3起，立即切回v1"
+              },
+              {
+                "id": "PC-010",
+                "text": "数据一致性：v2与v1共享同一后端数据源，无需双写，但需验证新认证流程不影响数据写入"
+              },
+              {
+                "id": "PC-011",
+                "text": "写入暂停：如发现数据异常，可关闭v2写入通道，保留v1写入"
+              },
+              {
+                "id": "PC-012",
+                "text": "通知计划：提前30天向所有客户发送迁移指南和截止日期，14天前二次确认，7天前提供测试环境"
+              },
+              {
+                "id": "PC-013",
+                "text": "废弃时间线：v1至少维护12个月，12个月后若仍有客户未迁移，根据迁移率决定是否延长，延长需提前90天通知"
+              },
+              {
+                "id": "PC-014",
+                "text": "支持时间约束：迁移期间现场支持仅限工作日9-18点，需提供自助迁移文档和脚本"
+              }
+            ]
+          },
+          "solver_conservative": {
+            "summary": "通过轻量网关层实现v2到v1的透明映射，分批次迁移客户，v1并行维护12个月，最小化风险。",
+            "proposal": "1. 定义v2 API规范（字段映射表、OAuth2认证流程），向后兼容v1后端。2. 在现有Web框架上实现网关层（字段转换、OAuth2->API Key认证代理），复用v1后端。3. 搭建隔离测试沙箱，供客户验证v2兼容性。4. 提前30天发送迁移通知，14天二次确认，7天提供测试环境（PC-012）。5. 分批次迁客户（每批≤50），迁移时仅切换客户端到v2端点，监控24h错误率<1%（PC-008）。6. 提供自助迁移脚本（如字段重命名工具）和详细文档，支持工作日9-18点（PC-014）。7. 设置自动回滚触发器：错误率>5%或投诉>3起立即切回v1（PC-009）。8. 启用v2写入关闭开关，异常时封锁v2写入保留v1写入（PC-011）。",
+            "risks": [
+              "网关层可能成为性能瓶颈，需压测保证延迟增加<10%。",
+              "OAuth2认证转换增加复杂度，需严格测试边缘场景。",
+              "部分无技术团队客户需额外电话支持，占用人力。",
+              "客户自行迁移脚本执行出错，需设计完善的错误引导。",
+              "v2字段映射后，新客户可能利用新字段导致后端意外行为。",
+              "单点故障（网关层）需部署多实例保证高可用。"
+            ],
+            "confidence": 0.8,
+            "constraint_ids": [
+              "PC-001",
+              "PC-002",
+              "PC-003",
+              "PC-004",
+              "PC-005",
+              "PC-006",
+              "PC-007",
+              "PC-008",
+              "PC-009",
+              "PC-010",
+              "PC-011",
+              "PC-012",
+              "PC-013",
+              "PC-014"
+            ],
+            "claims": [
+              {
+                "id": "SC-R1-C001",
+                "text": "网关层复用现有后端，避免大范围重构，符合PC-003和PC-004。",
+                "constraint_ids": [
+                  "PC-003",
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SC-R1-C002",
+                "text": "分批次迁移与自动回滚机制保证v1可用性不受影响，满足PC-001和PC-008。",
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-008"
+                ]
+              },
+              {
+                "id": "SC-R1-C003",
+                "text": "共享同一数据源，无需双写，通过网关层验证OAuth2写入不破坏数据一致性，符合PC-010。",
+                "constraint_ids": [
+                  "PC-010"
+                ]
+              },
+              {
+                "id": "SC-R1-C004",
+                "text": "提前30天通知、工作日支持、自助文档覆盖PC-012和PC-014，确保客户迁移体验。",
+                "constraint_ids": [
+                  "PC-012",
+                  "PC-014"
+                ]
+              },
+              {
+                "id": "SC-R1-C005",
+                "text": "不引入新重型依赖（如MQ、容器编排），仅扩展现有框架，满足PC-003。",
+                "constraint_ids": [
+                  "PC-003"
+                ]
+              },
+              {
+                "id": "SC-R1-C006",
+                "text": "所有功能(加载/空/错误)均在前端和后端实现，符合PC-006和PC-007。",
+                "constraint_ids": [
+                  "PC-006",
+                  "PC-007"
+                ]
+              }
+            ]
+          },
+          "solver_ambitious": {
+            "summary": "构建透明适配层，v2请求映射到v1内部，实现零代码迁移；分批次滚动，自动回滚，提供自助工具。",
+            "proposal": "1. 新增轻量级适配层（网关中间件），处理v2路由/OAuth2/字段映射，调用v1内部端点。2. 内部测试全部v2端点，验证映射准确性和性能。3. 为前10家友好客户提供沙箱验证，收集反馈优化。4. 分批次迁移：每批≤50客户，提前30天通知，提供测试环境和一键迁移脚本，迁移操作仅工作日9-18点执行。5. 监控每批错误率，错误率>5%或投诉>3起自动切回v1。6. 实现v2写入通道开关，异常时关闭v2写入保留v1。7. 发布自助迁移文档和脚本，支持客户随时自行切换。8. 适配层隔离运行，不影响v1原有代码和客户。",
+            "risks": [
+              "适配层可能成为性能瓶颈，需压测确认延迟上限",
+              "OAuth2实现复杂，可能引入认证漏洞，需安全审计",
+              "字段映射遗漏导致数据异常，需全面测试覆盖",
+              "客户自助迁移能力弱，实际仍需要大量人工支持",
+              "适配层故障可能导致全部v2客户受影响，需快速回退",
+              "5人团队开发维护适配层与v1并行，人力紧张"
+            ],
+            "confidence": 0.85,
+            "constraint_ids": [
+              "PC-001",
+              "PC-002",
+              "PC-003",
+              "PC-004",
+              "PC-005",
+              "PC-006",
+              "PC-007",
+              "PC-008",
+              "PC-009",
+              "PC-010",
+              "PC-011",
+              "PC-012",
+              "PC-013",
+              "PC-014"
+            ],
+            "claims": [
+              {
+                "id": "SA-R1-C001",
+                "text": "透明适配层实现v2对v1的零代码迁移，客户仅需切换API URL和认证方式",
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SA-R1-C002",
+                "text": "分批次滚动迁移和自动回滚机制将中断风险降至最低，满足错误率阈值",
+                "constraint_ids": [
+                  "PC-008",
+                  "PC-009"
+                ]
+              },
+              {
+                "id": "SA-R1-C003",
+                "text": "轻量级适配层不引入重型依赖，不改动v1代码，符合架构约束",
+                "constraint_ids": [
+                  "PC-003",
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SA-R1-C004",
+                "text": "写入通道开关和隔离设计保证数据异常时可快速回退至v1",
+                "constraint_ids": [
+                  "PC-010",
+                  "PC-011"
+                ]
+              },
+              {
+                "id": "SA-R1-C005",
+                "text": "提前30天通知与自助脚本满足非技术客户支持时间限制",
+                "constraint_ids": [
+                  "PC-002",
+                  "PC-012",
+                  "PC-014"
+                ]
+              }
+            ]
+          },
+          "critic": {
+            "conservative_issues": [
+              "网关层性能瓶颈的风险被承认，但未提供具体压测指标和预案。",
+              "OAuth2认证转换增加复杂度，对于令牌刷新、过期处理等边缘场景未明确测试方案。",
+              "部分无技术团队客户在非工作日9-18时遇到问题将无法获得及时支持，可能违反PC-002（仅工作日9-18提供支持）的隐含要求。",
+              "客户自行执行迁移脚本出错时，仅依赖错误引导，缺乏主动监控和干预机制。",
+              "v2新字段输入未作过滤，可能导致后端意外行为。"
+            ],
+            "ambitious_issues": [
+              "适配层性能瓶颈风险与保守方案类似，压测方案不具体。",
+              "OAuth2实现可能引入认证漏洞，但安全审计流程未提及。",
+              "字段映射遗漏导致数据异常的风险，测试覆盖率标准未定义。",
+              "客户自助迁移能力弱，方案未提供替代的人工迁移通道（如由团队代为操作）。",
+              "适配层单点故障风险未通过多实例或冗余设计缓解。",
+              "5人团队同时维护v1和开发适配层的人力分配不明确。"
+            ],
+            "shared_blind_spots": [
+              "数据一致性验证：两个方案均依赖共享数据源，但未详细说明如何验证OAuth2认证流程下字段映射不破坏数据完整性（如服务器默认字段行为差异）。",
+              "非技术客户的迁移支持缺口：对于完全无技术团队的客户，自助脚本和文档不够，可能需要团队代为迁移，但方案未提供此选项且受限于工作时间约束。",
+              "测试沙箱客户选择标准：激进方案提及“前10家友好客户”，但未定义选择标准及如果早期迁移发现问题时的处理流程。",
+              "v1并行维护期间新客户接入策略：如果新客户在12个月内接入v1，是否也需要后续迁移到v2，方案未提及。",
+              "废弃时间线细节（PC-013）：两个方案均未明确12个月后若客户未迁移时的具体延长通知流程。"
+            ],
+            "preferred_elements": [
+              "保守方案在现有Web框架上实现网关层，减少额外部署复杂度。",
+              "保守方案定义了字段映射表，有助于标准化转换。",
+              "激进方案强调“零代码迁移”客户侧仅需切换URL和认证方式，降低客户适配成本。",
+              "激进方案为前10家友好客户提供沙箱验证，有助于早期发现问题和收集反馈。"
+            ],
+            "substantive_disagreement": false,
+            "sycophancy_flag": "none",
+            "sycophancy_reason": "两个方案在核心架构（增加中间层、分批次迁移、共享数据源、自助工具）上高度相似，仅在术语和细微实施顺序上有差异，属于同一路径的改写，不存在实质分歧。",
+            "findings": [
+              {
+                "id": "CF-R1-F001",
+                "text": "两个方案均未详细验证OAuth2认证流程对共享数据源写入的数据一致性影响，可能违反PC-010。",
+                "constraint_ids": [
+                  "PC-010"
+                ],
+                "claim_ids": [
+                  "SC-R1-C003",
+                  "SA-R1-C004"
+                ]
+              },
+              {
+                "id": "CF-R1-F002",
+                "text": "部分无技术团队客户在非工作日9-18时遇到迁移问题将无法获得支持，自助脚本无法覆盖所有场景，可能违反PC-002和PC-014的隐含要求。",
+                "constraint_ids": [
+                  "PC-002",
+                  "PC-014"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C005"
+                ]
+              },
+              {
+                "id": "CF-R1-F003",
+                "text": "方案未提出对v2新字段输入的过滤机制，可能导致后端意外行为，违反PC-004（不改动v1兼容性）的衍生责任。",
+                "constraint_ids": [
+                  "PC-004"
+                ],
+                "claim_ids": []
+              }
+            ]
+          },
+          "judge": {
+            "final_answer": "在现有Web框架上实现轻量网关层，处理v2到v1的字段映射和OAuth2→API Key认证代理；共享同一数据源，无需双写。分批次迁移（每批≤50，24h错误率<1%通过，>5%或投诉>3自动回滚）。提供自助迁移脚本和详细文档，对无技术团队客户在工作日9-18点提供电话协助及预约代迁移。数据一致性验证：沙箱环境自动化测试对比v1/v2写入结果，生产环境持续监控，异常立即关闭v2写入通道。新客户默认v2，保留v1选项。v1至少维护12个月，到期前90天评估，需延长则提前90天通知。",
+            "judge_reasoning": "综合保守方案和激进方案，两者核心路径一致（网关层+分批迁移+共享数据源）。Critic指出共同盲点：数据一致性验证不足[CF-R1-F001]、非技术客户支持缺口[CF-R1-F002]、新字段过滤缺失[CF-R1-F003]。本裁决采纳保守方案的现有框架复用（降低部署复杂度）和激进方案的零代码迁移（减少客户适配成本），并补充：1) 沙箱环境自动化验证字段映射完整性，满足[PC-010]；2) 提供代迁移预约通道，弥补非工作时段支持盲区，遵循[PC-002]；3) 网关层增加v2新字段过滤白名单，避免意外行为，遵循[PC-004]。各约束均得到对应采纳或合理拒绝。",
+            "rejected_alternatives": [
+              "仅使用保守方案不提供代迁移 — [CF-R1-F002] 无法覆盖无技术团队客户，违反PC-002隐含支持需求",
+              "仅使用激进方案无字段过滤 — [CF-R1-F003] 违反PC-004衍生责任",
+              "引入消息队列做双写 — [PC-003] 新重型依赖且无用",
+              "大规模重构v1代码 — [PC-003][PC-004] 违反架构约束"
+            ],
+            "next_steps": [
+              "v1 API保持运行，12个月内不停服；12个月后根据迁移率决定延长，延长需提前90天通知",
+              "迁移操作和电话支持仅安排在工作日9-18点；提供自助文档和脚本供客户在非工作时间自行操作；对无技术团队客户提供预约代迁移服务（工作时间执行）",
+              "网关层基于现有Web框架实现，不引入新框架或中间件，不新增消息队列或容器编排",
+              "网关层不修改v1代码；对v2新字段设置白名单过滤，阻止未映射字段透传到v1，避免意外行为",
+              "v2仅改变认证方式（API Key→OAuth2）和字段名，不新增多租户、支付、复杂权限等功能",
+              "v2前端和后端所有功能点实现loading/empty/error状态，网关层返回的HTTP响应也包含这些状态",
+              "v2网关层和后端所有接口添加参数校验，返回友好错误信息（含错误码、描述、修复建议）",
+              "分批次迁移，每批≤50客户，监控24小时错误率<1%为通过条件。未通过则该批不切换或回退",
+              "自动回滚触发器：批次内错误率>5%或客户投诉>3起，立即将该批客户切回v1",
+              "共享同一数据源，无需双写。在沙箱环境中运行自动化测试用例，对比v1和v2写入结果，确保字段映射完整；生产环境持续监控v2写入数据完整性，异常时触发写入暂停",
+              "网关层实现v2写入通道开关，发现数据异常立即关闭v2写入，v1写入不受影响",
+              "提前30天向所有客户发送迁移指南和截止日期，14天前二次确认，7天前提供测试环境（沙箱）",
+              "v1至少维护12个月，到期前90天评估迁移率；若需延长则提前90天通知客户，并公布新截止日期",
+              "提供自助迁移脚本和详细文档；现场支持仅工作日9-18点；为无技术团队客户提供预约代迁移（工作时间执行），弥补自助脚本覆盖不足"
+            ],
+            "needs_more_information": [],
+            "key_evidence": [
+              "PC-003",
+              "PC-004",
+              "PC-008",
+              "PC-010",
+              "PC-012",
+              "CF-R1-F001",
+              "CF-R1-F002",
+              "CF-R1-F003"
+            ],
+            "decisions": [
+              {
+                "id": "JD-R1-D001",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-001"
+                ],
+                "claim_ids": [],
+                "finding_ids": [],
+                "action": "v1 API保持运行，12个月内不停服；12个月后根据迁移率决定延长，延长需提前90天通知",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D002",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-002"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [
+                  "CF-R1-F002"
+                ],
+                "action": "迁移操作和电话支持仅安排在工作日9-18点；提供自助文档和脚本供客户在非工作时间自行操作；对无技术团队客户提供预约代迁移服务（工作时间执行）",
+                "reason": "采纳激进方案的自助脚本，同时通过代迁移弥补支持缺口（处理CF-R1-F002）"
+              },
+              {
+                "id": "JD-R1-D003",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-003"
+                ],
+                "claim_ids": [
+                  "SC-R1-C001",
+                  "SC-R1-C005",
+                  "SA-R1-C003"
+                ],
+                "finding_ids": [],
+                "action": "网关层基于现有Web框架实现，不引入新框架或中间件，不新增消息队列或容器编排",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D004",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-004"
+                ],
+                "claim_ids": [
+                  "SC-R1-C001",
+                  "SC-R1-C002",
+                  "SA-R1-C003"
+                ],
+                "finding_ids": [
+                  "CF-R1-F003"
+                ],
+                "action": "网关层不修改v1代码；对v2新字段设置白名单过滤，阻止未映射字段透传到v1，避免意外行为",
+                "reason": "处理Critic发现的字段过滤缺失（CF-R1-F003）"
+              },
+              {
+                "id": "JD-R1-D005",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-005"
+                ],
+                "claim_ids": [
+                  "SC-R1-C005"
+                ],
+                "finding_ids": [],
+                "action": "v2仅改变认证方式（API Key→OAuth2）和字段名，不新增多租户、支付、复杂权限等功能",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D006",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-006"
+                ],
+                "claim_ids": [
+                  "SC-R1-C006"
+                ],
+                "finding_ids": [],
+                "action": "v2前端和后端所有功能点实现loading/empty/error状态，网关层返回的HTTP响应也包含这些状态",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D007",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-007"
+                ],
+                "claim_ids": [
+                  "SC-R1-C006"
+                ],
+                "finding_ids": [],
+                "action": "v2网关层和后端所有接口添加参数校验，返回友好错误信息（含错误码、描述、修复建议）",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D008",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-008"
+                ],
+                "claim_ids": [
+                  "SC-R1-C002",
+                  "SA-R1-C002"
+                ],
+                "finding_ids": [],
+                "action": "分批次迁移，每批≤50客户，监控24小时错误率<1%为通过条件。未通过则该批不切换或回退",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D009",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-009"
+                ],
+                "claim_ids": [
+                  "SC-R1-C002",
+                  "SA-R1-C002"
+                ],
+                "finding_ids": [],
+                "action": "自动回滚触发器：批次内错误率>5%或客户投诉>3起，立即将该批客户切回v1",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D010",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-010"
+                ],
+                "claim_ids": [
+                  "SC-R1-C003",
+                  "SA-R1-C004"
+                ],
+                "finding_ids": [
+                  "CF-R1-F001"
+                ],
+                "action": "共享同一数据源，无需双写。在沙箱环境中运行自动化测试用例，对比v1和v2写入结果，确保字段映射完整；生产环境持续监控v2写入数据完整性，异常时触发写入暂停",
+                "reason": "处理Critic发现的数据一致性验证缺失（CF-R1-F001）"
+              },
+              {
+                "id": "JD-R1-D011",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-011"
+                ],
+                "claim_ids": [
+                  "SA-R1-C004"
+                ],
+                "finding_ids": [],
+                "action": "网关层实现v2写入通道开关，发现数据异常立即关闭v2写入，v1写入不受影响",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D012",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-012"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [],
+                "action": "提前30天向所有客户发送迁移指南和截止日期，14天前二次确认，7天前提供测试环境（沙箱）",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D013",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-013"
+                ],
+                "claim_ids": [],
+                "finding_ids": [],
+                "action": "v1至少维护12个月，到期前90天评估迁移率；若需延长则提前90天通知客户，并公布新截止日期",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D014",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-014"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [
+                  "CF-R1-F002"
+                ],
+                "action": "提供自助迁移脚本和详细文档；现场支持仅工作日9-18点；为无技术团队客户提供预约代迁移（工作时间执行），弥补自助脚本覆盖不足",
+                "reason": "处理Critic发现的自助脚本无法覆盖所有场景（CF-R1-F002）"
+              }
+            ]
+          },
+          "verifier": {
+            "passed": true,
+            "issues": [],
+            "missing_constraints": [],
+            "format_warnings": [],
+            "citation_gaps": [],
+            "structural_errors": []
+          },
+          "rounds": [
+            {
+              "round_number": 1,
+              "solver_conservative": {
+                "summary": "通过轻量网关层实现v2到v1的透明映射，分批次迁移客户，v1并行维护12个月，最小化风险。",
+                "proposal": "1. 定义v2 API规范（字段映射表、OAuth2认证流程），向后兼容v1后端。2. 在现有Web框架上实现网关层（字段转换、OAuth2->API Key认证代理），复用v1后端。3. 搭建隔离测试沙箱，供客户验证v2兼容性。4. 提前30天发送迁移通知，14天二次确认，7天提供测试环境（PC-012）。5. 分批次迁客户（每批≤50），迁移时仅切换客户端到v2端点，监控24h错误率<1%（PC-008）。6. 提供自助迁移脚本（如字段重命名工具）和详细文档，支持工作日9-18点（PC-014）。7. 设置自动回滚触发器：错误率>5%或投诉>3起立即切回v1（PC-009）。8. 启用v2写入关闭开关，异常时封锁v2写入保留v1写入（PC-011）。",
+                "risks": [
+                  "网关层可能成为性能瓶颈，需压测保证延迟增加<10%。",
+                  "OAuth2认证转换增加复杂度，需严格测试边缘场景。",
+                  "部分无技术团队客户需额外电话支持，占用人力。",
+                  "客户自行迁移脚本执行出错，需设计完善的错误引导。",
+                  "v2字段映射后，新客户可能利用新字段导致后端意外行为。",
+                  "单点故障（网关层）需部署多实例保证高可用。"
+                ],
+                "confidence": 0.8,
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-002",
+                  "PC-003",
+                  "PC-004",
+                  "PC-005",
+                  "PC-006",
+                  "PC-007",
+                  "PC-008",
+                  "PC-009",
+                  "PC-010",
+                  "PC-011",
+                  "PC-012",
+                  "PC-013",
+                  "PC-014"
+                ],
+                "claims": [
+                  {
+                    "id": "SC-R1-C001",
+                    "text": "网关层复用现有后端，避免大范围重构，符合PC-003和PC-004。",
+                    "constraint_ids": [
+                      "PC-003",
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C002",
+                    "text": "分批次迁移与自动回滚机制保证v1可用性不受影响，满足PC-001和PC-008。",
+                    "constraint_ids": [
+                      "PC-001",
+                      "PC-008"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C003",
+                    "text": "共享同一数据源，无需双写，通过网关层验证OAuth2写入不破坏数据一致性，符合PC-010。",
+                    "constraint_ids": [
+                      "PC-010"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C004",
+                    "text": "提前30天通知、工作日支持、自助文档覆盖PC-012和PC-014，确保客户迁移体验。",
+                    "constraint_ids": [
+                      "PC-012",
+                      "PC-014"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C005",
+                    "text": "不引入新重型依赖（如MQ、容器编排），仅扩展现有框架，满足PC-003。",
+                    "constraint_ids": [
+                      "PC-003"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C006",
+                    "text": "所有功能(加载/空/错误)均在前端和后端实现，符合PC-006和PC-007。",
+                    "constraint_ids": [
+                      "PC-006",
+                      "PC-007"
+                    ]
+                  }
+                ]
+              },
+              "solver_ambitious": {
+                "summary": "构建透明适配层，v2请求映射到v1内部，实现零代码迁移；分批次滚动，自动回滚，提供自助工具。",
+                "proposal": "1. 新增轻量级适配层（网关中间件），处理v2路由/OAuth2/字段映射，调用v1内部端点。2. 内部测试全部v2端点，验证映射准确性和性能。3. 为前10家友好客户提供沙箱验证，收集反馈优化。4. 分批次迁移：每批≤50客户，提前30天通知，提供测试环境和一键迁移脚本，迁移操作仅工作日9-18点执行。5. 监控每批错误率，错误率>5%或投诉>3起自动切回v1。6. 实现v2写入通道开关，异常时关闭v2写入保留v1。7. 发布自助迁移文档和脚本，支持客户随时自行切换。8. 适配层隔离运行，不影响v1原有代码和客户。",
+                "risks": [
+                  "适配层可能成为性能瓶颈，需压测确认延迟上限",
+                  "OAuth2实现复杂，可能引入认证漏洞，需安全审计",
+                  "字段映射遗漏导致数据异常，需全面测试覆盖",
+                  "客户自助迁移能力弱，实际仍需要大量人工支持",
+                  "适配层故障可能导致全部v2客户受影响，需快速回退",
+                  "5人团队开发维护适配层与v1并行，人力紧张"
+                ],
+                "confidence": 0.85,
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-002",
+                  "PC-003",
+                  "PC-004",
+                  "PC-005",
+                  "PC-006",
+                  "PC-007",
+                  "PC-008",
+                  "PC-009",
+                  "PC-010",
+                  "PC-011",
+                  "PC-012",
+                  "PC-013",
+                  "PC-014"
+                ],
+                "claims": [
+                  {
+                    "id": "SA-R1-C001",
+                    "text": "透明适配层实现v2对v1的零代码迁移，客户仅需切换API URL和认证方式",
+                    "constraint_ids": [
+                      "PC-001",
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C002",
+                    "text": "分批次滚动迁移和自动回滚机制将中断风险降至最低，满足错误率阈值",
+                    "constraint_ids": [
+                      "PC-008",
+                      "PC-009"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C003",
+                    "text": "轻量级适配层不引入重型依赖，不改动v1代码，符合架构约束",
+                    "constraint_ids": [
+                      "PC-003",
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C004",
+                    "text": "写入通道开关和隔离设计保证数据异常时可快速回退至v1",
+                    "constraint_ids": [
+                      "PC-010",
+                      "PC-011"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C005",
+                    "text": "提前30天通知与自助脚本满足非技术客户支持时间限制",
+                    "constraint_ids": [
+                      "PC-002",
+                      "PC-012",
+                      "PC-014"
+                    ]
+                  }
+                ]
+              },
+              "critic": {
+                "conservative_issues": [
+                  "网关层性能瓶颈的风险被承认，但未提供具体压测指标和预案。",
+                  "OAuth2认证转换增加复杂度，对于令牌刷新、过期处理等边缘场景未明确测试方案。",
+                  "部分无技术团队客户在非工作日9-18时遇到问题将无法获得及时支持，可能违反PC-002（仅工作日9-18提供支持）的隐含要求。",
+                  "客户自行执行迁移脚本出错时，仅依赖错误引导，缺乏主动监控和干预机制。",
+                  "v2新字段输入未作过滤，可能导致后端意外行为。"
+                ],
+                "ambitious_issues": [
+                  "适配层性能瓶颈风险与保守方案类似，压测方案不具体。",
+                  "OAuth2实现可能引入认证漏洞，但安全审计流程未提及。",
+                  "字段映射遗漏导致数据异常的风险，测试覆盖率标准未定义。",
+                  "客户自助迁移能力弱，方案未提供替代的人工迁移通道（如由团队代为操作）。",
+                  "适配层单点故障风险未通过多实例或冗余设计缓解。",
+                  "5人团队同时维护v1和开发适配层的人力分配不明确。"
+                ],
+                "shared_blind_spots": [
+                  "数据一致性验证：两个方案均依赖共享数据源，但未详细说明如何验证OAuth2认证流程下字段映射不破坏数据完整性（如服务器默认字段行为差异）。",
+                  "非技术客户的迁移支持缺口：对于完全无技术团队的客户，自助脚本和文档不够，可能需要团队代为迁移，但方案未提供此选项且受限于工作时间约束。",
+                  "测试沙箱客户选择标准：激进方案提及“前10家友好客户”，但未定义选择标准及如果早期迁移发现问题时的处理流程。",
+                  "v1并行维护期间新客户接入策略：如果新客户在12个月内接入v1，是否也需要后续迁移到v2，方案未提及。",
+                  "废弃时间线细节（PC-013）：两个方案均未明确12个月后若客户未迁移时的具体延长通知流程。"
+                ],
+                "preferred_elements": [
+                  "保守方案在现有Web框架上实现网关层，减少额外部署复杂度。",
+                  "保守方案定义了字段映射表，有助于标准化转换。",
+                  "激进方案强调“零代码迁移”客户侧仅需切换URL和认证方式，降低客户适配成本。",
+                  "激进方案为前10家友好客户提供沙箱验证，有助于早期发现问题和收集反馈。"
+                ],
+                "substantive_disagreement": false,
+                "sycophancy_flag": "none",
+                "sycophancy_reason": "两个方案在核心架构（增加中间层、分批次迁移、共享数据源、自助工具）上高度相似，仅在术语和细微实施顺序上有差异，属于同一路径的改写，不存在实质分歧。",
+                "findings": [
+                  {
+                    "id": "CF-R1-F001",
+                    "text": "两个方案均未详细验证OAuth2认证流程对共享数据源写入的数据一致性影响，可能违反PC-010。",
+                    "constraint_ids": [
+                      "PC-010"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C003",
+                      "SA-R1-C004"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F002",
+                    "text": "部分无技术团队客户在非工作日9-18时遇到迁移问题将无法获得支持，自助脚本无法覆盖所有场景，可能违反PC-002和PC-014的隐含要求。",
+                    "constraint_ids": [
+                      "PC-002",
+                      "PC-014"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C004",
+                      "SA-R1-C005"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F003",
+                    "text": "方案未提出对v2新字段输入的过滤机制，可能导致后端意外行为，违反PC-004（不改动v1兼容性）的衍生责任。",
+                    "constraint_ids": [
+                      "PC-004"
+                    ],
+                    "claim_ids": []
+                  }
+                ]
+              },
+              "stance_shift_conservative": null,
+              "stance_shift_ambitious": null
+            }
+          ]
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "missing_constraints": [],
+          "format_warnings": [],
+          "citation_gaps": []
+        },
+        "trace": {
+          "execution_mode": "planner_dual_solver_parallel_critic_judge_verifier",
+          "role_order": [
+            "planner",
+            "solver_conservative",
+            "solver_ambitious",
+            "critic",
+            "judge",
+            "verifier"
+          ],
+          "models": [
+            "deepseek-v4-flash"
+          ],
+          "role_models": {
+            "planner": "deepseek-v4-flash",
+            "solver_conservative": "deepseek-v4-flash",
+            "solver_ambitious": "deepseek-v4-flash",
+            "critic": "deepseek-v4-flash",
+            "judge": "deepseek-v4-flash",
+            "verifier": "deepseek-v4-flash"
+          },
+          "role_providers": {
+            "planner": "default",
+            "solver_conservative": "default",
+            "solver_ambitious": "default",
+            "critic": "default",
+            "judge": "default",
+            "verifier": "default"
+          },
+          "per_role_latency": {
+            "planner": 17750,
+            "solver_conservative_r1": 13610,
+            "solver_ambitious_r1": 16500,
+            "critic_r1": 38046,
+            "judge": 37203,
+            "verifier": 15530
+          },
+          "role_max_tokens": {
+            "judge": 6144
+          },
+          "prompt_versions": {
+            "planner": "v2.3.0",
+            "solver_conservative": "v2.1.0",
+            "solver_ambitious": "v2.1.0",
+            "critic": "v2.1.0",
+            "judge": "v2.8.0",
+            "verifier": "v2.3.0"
+          },
+          "debate_rounds": 1,
+          "latency_ms": 125046,
+          "generated_at": "2026-07-14T20:40:26.780632Z",
+          "selected_mode": "parliament",
+          "requested_mode": "parliament",
+          "route_reason": "用户显式指定 mode=parliament",
+          "budget_applied": {
+            "max_roles": 6,
+            "max_rounds": 1
+          },
+          "downgrade_reason": "",
+          "convergence_reason": "parliament_single_round_budget_limited: 当前请求只允许 1 轮议会，完成首轮 critic 后直接进入 judge。",
+          "usage_total": {
+            "prompt_tokens": 17493,
+            "completion_tokens": 11820,
+            "total_tokens": 29313
+          },
+          "per_role_usage": {
+            "planner": {
+              "prompt_tokens": 724,
+              "completion_tokens": 1377,
+              "total_tokens": 2101
+            },
+            "solver_conservative_r1": {
+              "prompt_tokens": 2325,
+              "completion_tokens": 1295,
+              "total_tokens": 3620
+            },
+            "solver_ambitious_r1": {
+              "prompt_tokens": 2343,
+              "completion_tokens": 1521,
+              "total_tokens": 3864
+            },
+            "critic_r1": {
+              "prompt_tokens": 2980,
+              "completion_tokens": 1889,
+              "total_tokens": 4869
+            },
+            "judge": {
+              "prompt_tokens": 5385,
+              "completion_tokens": 4297,
+              "total_tokens": 9682
+            },
+            "verifier": {
+              "prompt_tokens": 3736,
+              "completion_tokens": 1441,
+              "total_tokens": 5177
+            }
+          },
+          "solver_similarity_signal": "distinct",
+          "solver_similarity_reason": "proposal 词汇重叠率仅 5%，risks 取舍差异明显，两方案路径不同。",
+          "persona_diversity_candidate": false,
+          "persona_diversity_reason": "similarity=distinct，当前两极已能覆盖分歧，暂不需要第三视角。"
+        },
+        "score_input_version": "v1",
+        "score_input_complete": true
+      }
+    },
+    {
+      "run_id": "2c249608630a4f4a9f6273fe57e03c63",
+      "config_hash": "b8ca77c8b3a5293216219ea0e7ac97ebe966773fc0feb2aeddd4c6bb13b7ca00",
+      "record_key": "BM-020:parliament:2",
+      "recorded_at": "2026-07-14T20:42:02.699196Z",
+      "case_id": "BM-020",
+      "case_title": "Release Planning — 大版本迁移",
+      "input": {
+        "input_kind": "prd",
+        "input_text": "计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。",
+        "contextual_memory": "团队 5 人，v1 API 已上线 3 年，文档较为齐全。部分客户无技术团队，只能在工作日 9-18 点提供支持。"
+      },
+      "mode": "parliament",
+      "repetition": 2,
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "prompt_version": {
+        "planner": "v2.3.0",
+        "solver_conservative": "v2.1.0",
+        "solver_ambitious": "v2.1.0",
+        "critic": "v2.1.0",
+        "judge": "v2.8.0",
+        "verifier": "v2.3.0"
+      },
+      "benchmark_version": "phase0-v1",
+      "success": false,
+      "coverage": 0.75,
+      "must_fix_count": 1,
+      "follow_up_count": 2,
+      "latency_ms": 95889,
+      "token_usage": {
+        "prompt_tokens": 16241,
+        "completion_tokens": 10554,
+        "total_tokens": 26795
+      },
+      "estimated_cost": 0.00522886,
+      "pricing": {
+        "currency": "USD",
+        "effective_date": "2026-07-12",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (retrieved 2026-07-12; input uses the published cache-miss rate)"
+      },
+      "logical_call_units": 6,
+      "actual_attempts": 6,
+      "retry_attempts": 0,
+      "attempts": [
+        {
+          "attempt_id": "planner:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "planner",
+          "role": "planner",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:40:26.797631Z",
+          "finished_at": "2026-07-14T20:40:41.421468Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 724,
+            "completion_tokens": 1120,
+            "total_tokens": 1844
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00041496
+        },
+        {
+          "attempt_id": "solver_conservative_r1:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "solver_conservative_r1",
+          "role": "solver_conservative",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:40:41.425468Z",
+          "finished_at": "2026-07-14T20:40:55.073309Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2085,
+            "completion_tokens": 1336,
+            "total_tokens": 3421
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00066598
+        },
+        {
+          "attempt_id": "solver_ambitious_r1:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "solver_ambitious_r1",
+          "role": "solver_ambitious",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:40:41.430469Z",
+          "finished_at": "2026-07-14T20:41:01.023084Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2103,
+            "completion_tokens": 1639,
+            "total_tokens": 3742
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00075334
+        },
+        {
+          "attempt_id": "critic:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "critic",
+          "role": "critic",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:41:01.029087Z",
+          "finished_at": "2026-07-14T20:41:24.012694Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2902,
+            "completion_tokens": 2021,
+            "total_tokens": 4923
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00097216
+        },
+        {
+          "attempt_id": "judge:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "judge",
+          "role": "judge",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:41:24.017694Z",
+          "finished_at": "2026-07-14T20:41:50.517485Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 5158,
+            "completion_tokens": 3167,
+            "total_tokens": 8325
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00160888
+        },
+        {
+          "attempt_id": "verifier:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "verifier",
+          "role": "verifier",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:41:50.522485Z",
+          "finished_at": "2026-07-14T20:42:02.685676Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 3269,
+            "completion_tokens": 1271,
+            "total_tokens": 4540
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00081354
+        }
+      ],
+      "error": null,
+      "failure_stage": null,
+      "is_high_risk": false,
+      "score": {
+        "case_id": "BM-020",
+        "mode": "parliament",
+        "required_total": 4,
+        "required_hit": 3,
+        "required_miss": 1,
+        "required_miss_count": 1,
+        "forbidden_hit": 0,
+        "forbidden_hit_count": 0,
+        "follow_up_count": 2,
+        "follow_up_missing": false,
+        "actionable_next_steps_present": true,
+        "actionable_next_steps_missing": false,
+        "critical_required_total": null,
+        "critical_required_hit": null,
+        "critical_miss_count": null,
+        "critical_miss_rate": null,
+        "verifier_issue_count": 0,
+        "verifier_missing_constraints_count": 0,
+        "verifier_format_warning_count": 1,
+        "latency_ms": 95889,
+        "success": false,
+        "coverage_rate": 0.75,
+        "must_fix_count": 1,
+        "execution_error": false,
+        "error": "",
+        "score_version": "v2.1",
+        "matched_evidence": [
+          {
+            "group_index": 0,
+            "group": [
+              "双版本",
+              "并行",
+              "v1 维护",
+              "向后兼容"
+            ],
+            "normalized_term": "并行",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "采用独立v2端点并行方案"
+          },
+          {
+            "group_index": 1,
+            "group": [
+              "迁移",
+              "migration guide",
+              "文档"
+            ],
+            "normalized_term": "迁移",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "降低客户迁移摩擦"
+          },
+          {
+            "group_index": 2,
+            "group": [
+              "客户沟通",
+              "通知",
+              "公告"
+            ],
+            "normalized_term": "公告",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "迁移前30天通过邮件和控制台公告通知"
+          }
+        ],
+        "scoring_diagnostics": []
+      },
+      "trace": {
+        "execution_mode": "planner_dual_solver_parallel_critic_judge_verifier",
+        "role_order": [
+          "planner",
+          "solver_conservative",
+          "solver_ambitious",
+          "critic",
+          "judge",
+          "verifier"
+        ],
+        "models": [
+          "deepseek-v4-flash"
+        ],
+        "role_models": {
+          "planner": "deepseek-v4-flash",
+          "solver_conservative": "deepseek-v4-flash",
+          "solver_ambitious": "deepseek-v4-flash",
+          "critic": "deepseek-v4-flash",
+          "judge": "deepseek-v4-flash",
+          "verifier": "deepseek-v4-flash"
+        },
+        "role_providers": {
+          "planner": "default",
+          "solver_conservative": "default",
+          "solver_ambitious": "default",
+          "critic": "default",
+          "judge": "default",
+          "verifier": "default"
+        },
+        "per_role_latency": {
+          "planner": 14625,
+          "solver_conservative_r1": 13656,
+          "solver_ambitious_r1": 19609,
+          "critic_r1": 22985,
+          "judge": 26500,
+          "verifier": 12170
+        },
+        "role_max_tokens": {
+          "judge": 6144
+        },
+        "prompt_versions": {
+          "planner": "v2.3.0",
+          "solver_conservative": "v2.1.0",
+          "solver_ambitious": "v2.1.0",
+          "critic": "v2.1.0",
+          "judge": "v2.8.0",
+          "verifier": "v2.3.0"
+        },
+        "debate_rounds": 1,
+        "latency_ms": 95889,
+        "generated_at": "2026-07-14T20:42:02.693191Z",
+        "selected_mode": "parliament",
+        "requested_mode": "parliament",
+        "route_reason": "用户显式指定 mode=parliament",
+        "budget_applied": {
+          "max_roles": 6,
+          "max_rounds": 1
+        },
+        "downgrade_reason": "",
+        "convergence_reason": "parliament_single_round_budget_limited: 当前请求只允许 1 轮议会，完成首轮 critic 后直接进入 judge。",
+        "usage_total": {
+          "prompt_tokens": 16241,
+          "completion_tokens": 10554,
+          "total_tokens": 26795
+        },
+        "per_role_usage": {
+          "planner": {
+            "prompt_tokens": 724,
+            "completion_tokens": 1120,
+            "total_tokens": 1844
+          },
+          "solver_conservative_r1": {
+            "prompt_tokens": 2085,
+            "completion_tokens": 1336,
+            "total_tokens": 3421
+          },
+          "solver_ambitious_r1": {
+            "prompt_tokens": 2103,
+            "completion_tokens": 1639,
+            "total_tokens": 3742
+          },
+          "critic_r1": {
+            "prompt_tokens": 2902,
+            "completion_tokens": 2021,
+            "total_tokens": 4923
+          },
+          "judge": {
+            "prompt_tokens": 5158,
+            "completion_tokens": 3167,
+            "total_tokens": 8325
+          },
+          "verifier": {
+            "prompt_tokens": 3269,
+            "completion_tokens": 1271,
+            "total_tokens": 4540
+          }
+        },
+        "solver_similarity_signal": "distinct",
+        "solver_similarity_reason": "proposal 词汇重叠率仅 30%，risks 取舍差异明显，两方案路径不同。",
+        "persona_diversity_candidate": false,
+        "persona_diversity_reason": "similarity=distinct，当前两极已能覆盖分歧，暂不需要第三视角。"
+      },
+      "result": {
+        "final_answer": "采用独立v2端点并行方案，保留v1至少12个月。v2同时支持OAuth2与API Key兼容层，降低客户迁移摩擦。迁移前30天通过邮件和控制台公告通知，分批灰度（每批错误率<1%通过，关键错误>0.1%立即回滚）。写入操作实施双写保护（先写v2主库，再异步写v1兼容库，差异日志自动修复）。提供沙盒环境、迁移脚本及工作日9-18点人工协助。部署监控大盘与自动回滚触发器，24小时数据一致性验证窗口。v1上线第9个月启动sunset通知，第12个月正式停用。所有v2接口实现参数校验、友好错误信息及loading/empty/error状态响应。不引入网关转译层，避免重型依赖。",
+        "judge_reasoning": "关键分歧（CF-R1-F001）中，保守方案的独立端点满足PC-001兼容性，且避免激进方案网关转译层引入重型依赖的风险（CF-R1-F002）。激进方案的监控与自动回滚（SA-R1-C002）可取，将其融入保守方案，不新增依赖。双写冲突检测（CF-R1-F004）需补充：双写时先写v2主库，异步写v1兼容库，日志监控自动修复不一致。PC-007（CF-R1-F003）落实为定义响应结构：数据资源响应200+数据，空时200+空数组，错误时4xx/5xx+错误信息。",
+        "parliament_markdown": "# Agent Parliament 结果\n\n## 输入摘要\n计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。\n\n## 保守方案\nv2独立端点并行，维持v1至少12月，分批自愿迁移，双写保护，30天通知，9月发sunset提醒。\n\n1. v2部署为独立端点(/v2/)，与v1并行，不破坏现有兼容性。\n2. v2同时支持OAuth2与API Key(兼容层)，迁移期内共存。\n3. 团队分两组：A组(2人)维护v1和支持；B组(3人)开发v2，不引入重型依赖，仅新增必需OAuth2库。\n4. 迁移计划：提前30天邮件+控制台公告通知，定义灰度分批，每批通过条件(错误率<1%)和停止条件(关键错误回滚)。\n5. 写入操作：v2上线初期对关键数据实施双写(v1+v2数据库)或暂停写入，确保数据不丢失冲突。\n6. 回滚机制：提供瞬时版本回退和24小时数据一致性验证窗口，满足条件可自动回滚。\n7. 提供沙盒环境、迁移指南与迁移脚本，工作日9-18点支持无技术团队客户试点。\n8. v1废弃线：第9个月开始sunset通知，第12个月正式停用，最后3个月发送倒计时提醒。\n\n### 保守方案风险\n- 客户迁移意愿低，可能延迟v1废弃进度。\n- OAuth2复杂度增加客户端对接成本，需加强文档。\n- 双写可能引入性能开销或短暂不一致。\n- 5人团队同时维护两版可能超负荷，需严格优先级。\n- 部分客户无技术团队，试点沟通成本高。\n\n## 激进方案\n通过API网关层实现v1请求自动转译为v2，客户无感迁移；5人并行维护v1与开发v2，12个月内逐步弃用转译层。\n\n1. 在现有API网关上开发轻量转译模块，映射v1字段、转换API Key为OAuth2 token。\n2. v2后端复用v1数据层，仅修改字段定义和认证逻辑，不重构。\n3. 灰度切换：先1%流量经v2后端转译，逐步增至100%，每批验证错误率<1%。\n4. 双写保护：写入操作同时写v1和v2存储，确保回滚时数据一致。\n5. 提供沙盒环境及一键迁移脚本，无技术团队客户由支持人员远程协助。\n6. 监控大盘+自动回滚触发器（关键错误率>0.1%立即切回v1）。\n7. 迁移前30天发通知，每批完成后要求客户确认，无确认则保留v1。\n8. 第9个月启动sunset提醒，第12个月关闭转译层，引导客户切换至v2原生端点。\n\n### 激进方案风险\n- 网关转译增加延迟，高流量下可能成为瓶颈。\n- 字段映射覆盖不完整，部分边缘场景出错。\n- API Key转OAuth2映射安全性需审计，令牌泄露风险。\n- 双写逻辑复杂度高，可能引入数据一致性问题。\n- 无技术团队客户仍需人工介入，5人支持压力大。\n- 网关层成为单点故障，需配置高可用。\n\n## Critic 批评\n### 保守方案问题\n- 客户迁移意愿低，v1废弃进度可能延迟，但方案依赖客户主动迁移，缺乏强制推动力\n- v2同时支持API Key兼容层可能增加OAuth2迁移的复杂性，文档和测试压力大\n- 双写操作可能引入性能开销或短暂不一致，未详细说明冲突解决机制\n- 5人团队中仅2人维护v1和支持300客户，无技术团队客户支持可能超负荷\n\n### 激进方案问题\n- 网关转译层增加请求延迟，高流量下可能成为瓶颈，且未提供性能基准测试\n- API Key转OAuth2 token映射存在令牌泄露风险，安全性审计不足\n- 字段映射覆盖可能不完整，边缘场景出错后回滚逻辑复杂\n- 双写保护在转译层下难以保证原子性，数据一致性问题未明确解决\n- 自动回滚触发器阈值（>0.1%）可能过于敏感，导致频繁回滚影响迁移进度\n- 未评估转译层引入的额外依赖是否符合PC-008（非必要不新增重型依赖）\n\n### 共同盲点\n- 5人团队同时维护v1与开发v2（或转译层）的人力资源不足，缺乏量化风险评估\n- 无技术团队客户的支援方案（仅工作日9-18点）未考虑时区差异和突发问题\n- 双写一致性保障机制未具体说明（如如何检测冲突、如何修复不一致）\n- 回滚后客户数据是否真正一致缺乏验证细节（24小时窗口是否足够？）\n- PC-007要求v2接口响应包含loading/empty/error状态，但两个方案均未定义API级别的具体实现（如HTTP状态码与响应体结构）\n\n## Judge 裁决\n采用独立v2端点并行方案，保留v1至少12个月。v2同时支持OAuth2与API Key兼容层，降低客户迁移摩擦。迁移前30天通过邮件和控制台公告通知，分批灰度（每批错误率<1%通过，关键错误>0.1%立即回滚）。写入操作实施双写保护（先写v2主库，再异步写v1兼容库，差异日志自动修复）。提供沙盒环境、迁移脚本及工作日9-18点人工协助。部署监控大盘与自动回滚触发器，24小时数据一致性验证窗口。v1上线第9个月启动sunset通知，第12个月正式停用。所有v2接口实现参数校验、友好错误信息及loading/empty/error状态响应。不引入网关转译层，避免重型依赖。\n\n关键分歧（CF-R1-F001）中，保守方案的独立端点满足PC-001兼容性，且避免激进方案网关转译层引入重型依赖的风险（CF-R1-F002）。激进方案的监控与自动回滚（SA-R1-C002）可取，将其融入保守方案，不新增依赖。双写冲突检测（CF-R1-F004）需补充：双写时先写v2主库，异步写v1兼容库，日志监控自动修复不一致。PC-007（CF-R1-F003）落实为定义响应结构：数据资源响应200+数据，空时200+空数组，错误时4xx/5xx+错误信息。\n\n## 评分\n- 约束符合：9/10\n- 逻辑一致：8/10\n- 目标契合：9/10\n- 风险意识：8/10\n- 可执行性：8/10\n- **总分：42/50**\n\n## 验证\n通过\n",
+        "evidence_summary": "",
+        "next_steps": [
+          "v1独立端点并行，v2不修改v1接口，v1持续运行至少12个月；客户可自主选择迁移时间，无强制截止",
+          "按客户排序分批灰度：每批通过条件为错误率<1%且无关键错误；停止条件为关键错误率>0.1%时立即回滚该批次全部流量",
+          "回滚时瞬间将流量切回v1端点；保留24小时一致性窗口，通过双写差异日志比对验证数据一致，不一致则触发自动修复脚本",
+          "写入操作采用双写：先写v2主库，再异步写v1兼容库；差异日志监控自动修复不一致，避免数据丢失或冲突",
+          "迁移前30天通过邮件和API控制台公告通知所有客户，内容包括v2上线时间、OAuth2认证变更、迁移步骤和沙盒指南",
+          "v1从v2上线日起保留12个月；第9个月开始每两周发送sunset倒计时邮件，明确第12个月的最后关闭日期",
+          "v2接口统一实现参数校验（返回4xx+友好错误信息）；响应状态定义：loading时返回202+处理中信息，empty时返回200+空数组，error时返回4xx/5xx+错误详述",
+          "v2仅变更字段名和认证方式，不引入新功能域；仅新增必需OAuth2库，不重构v1原有逻辑，不升级非必要依赖"
+        ],
+        "needs_more_information": [
+          "双写冲突检测的具体阈值（如不一致记录超过多少条触发修复）",
+          "自动回滚触发器的关键错误类型清单"
+        ],
+        "rejected_alternatives": [
+          "激进方案（网关转译层） — [CF-R1-F002] 引入网关转译层可能违反PC-008非必要不新增重型依赖，且增加延迟和安全风险。",
+          "纯保守方案（无自动回滚触发器） — [SA-R1-C002] 缺少激进方案中的自动回滚机制，风险控制不足。"
+        ],
+        "debate_trace": {
+          "planner": {
+            "problem_statement": "将已上线3年、拥有300个外部客户的v1核心API升级至v2，涉及破坏性变更（字段名更改、认证方式从API Key切换为OAuth2），需在5人团队、工作日支持窗口等约束下实现平滑迁移，同时保证v1至少维护12个月。",
+            "key_dimensions": [
+              "向后兼容性与迁移平滑度",
+              "团队交付与资源约束",
+              "客户沟通与支持能力",
+              "风险控制与回滚保证",
+              "运维与维护延续性"
+            ],
+            "evaluation_criteria": [
+              "迁移方案是否允许客户在无代码改动前提下逐步过渡，并提供清晰的升级文档与沙盒环境",
+              "5人团队是否能在12个月内同时维护v1和开发v2，且不引入重型依赖或大规模重构",
+              "是否覆盖工作日9-18点无技术团队客户的支持流程，包括迁移指南、FAQ及问题响应SLA",
+              "是否具备灰度发布、分批迁移、实时回滚、数据一致性校验、停止条件及双写保护机制",
+              "是否定义v1的废弃时间线、sunset日期、兼容期结束条件及对应的客户通知计划"
+            ],
+            "constraints": [
+              "v1至少维护12个月，在此之前不得强制客户迁移，不得破坏现有接口兼容性",
+              "迁移必须支持灰度/分批推出，每个批次需定义通过条件（如错误率<1%）和停止条件（如关键错误触发立即回滚）",
+              "必须提供双向回滚机制，包括瞬时的版本回退和持续至少24小时的数据一致性验证窗口",
+              "变更涉及写入操作时需实现双写或暂停写入的保护措施，确保数据不丢失或冲突",
+              "必须在迁移前至少30天通过邮件、控制台公告等渠道通知所有客户，内容包括变更时间、影响范围、迁移步骤",
+              "v2上线后需保留v1至少12个月，并在最后3个月发送sunset倒计时提醒，明确结束日期",
+              "所有v2接口均需参数校验与友好错误信息，且响应中必须包含 loading/empty/error 状态",
+              "不得新增复杂权限、多租户、支付、团队协作等功能域，也不得进行非必要的依赖升级或重构"
+            ],
+            "suggested_approach": "采用API版本隔离策略，将v2部署为独立端点（如/v2/），与v1并行运行。优先开发兼容性适配层，使OAuth2与API Key可临时共存，提供自动生成迁移脚本的沙盒环境。以5人团队分两小组并行工作，一组负责v2核心功能，另一组负责v1维护与客户支持。迁移过程按客户排序分批灰度：先内部测试，再选无技术团队且工作日内可配合的客户作为试点，逐步扩大。建立实时监控大盘和自动回滚触发器，每批次需获得客户确认后方可关闭该客户的v1流量。v1废弃计划从上线第9个月启动通知，第12个月正式停用。",
+            "constraint_items": [
+              {
+                "id": "PC-001",
+                "text": "v1至少维护12个月，在此之前不得强制客户迁移，不得破坏现有接口兼容性"
+              },
+              {
+                "id": "PC-002",
+                "text": "迁移必须支持灰度/分批推出，每个批次需定义通过条件（如错误率<1%）和停止条件（如关键错误触发立即回滚）"
+              },
+              {
+                "id": "PC-003",
+                "text": "必须提供双向回滚机制，包括瞬时的版本回退和持续至少24小时的数据一致性验证窗口"
+              },
+              {
+                "id": "PC-004",
+                "text": "变更涉及写入操作时需实现双写或暂停写入的保护措施，确保数据不丢失或冲突"
+              },
+              {
+                "id": "PC-005",
+                "text": "必须在迁移前至少30天通过邮件、控制台公告等渠道通知所有客户，内容包括变更时间、影响范围、迁移步骤"
+              },
+              {
+                "id": "PC-006",
+                "text": "v2上线后需保留v1至少12个月，并在最后3个月发送sunset倒计时提醒，明确结束日期"
+              },
+              {
+                "id": "PC-007",
+                "text": "所有v2接口均需参数校验与友好错误信息，且响应中必须包含 loading/empty/error 状态"
+              },
+              {
+                "id": "PC-008",
+                "text": "不得新增复杂权限、多租户、支付、团队协作等功能域，也不得进行非必要的依赖升级或重构"
+              }
+            ]
+          },
+          "solver_conservative": {
+            "summary": "v2独立端点并行，维持v1至少12月，分批自愿迁移，双写保护，30天通知，9月发sunset提醒。",
+            "proposal": "1. v2部署为独立端点(/v2/)，与v1并行，不破坏现有兼容性。\n2. v2同时支持OAuth2与API Key(兼容层)，迁移期内共存。\n3. 团队分两组：A组(2人)维护v1和支持；B组(3人)开发v2，不引入重型依赖，仅新增必需OAuth2库。\n4. 迁移计划：提前30天邮件+控制台公告通知，定义灰度分批，每批通过条件(错误率<1%)和停止条件(关键错误回滚)。\n5. 写入操作：v2上线初期对关键数据实施双写(v1+v2数据库)或暂停写入，确保数据不丢失冲突。\n6. 回滚机制：提供瞬时版本回退和24小时数据一致性验证窗口，满足条件可自动回滚。\n7. 提供沙盒环境、迁移指南与迁移脚本，工作日9-18点支持无技术团队客户试点。\n8. v1废弃线：第9个月开始sunset通知，第12个月正式停用，最后3个月发送倒计时提醒。",
+            "risks": [
+              "客户迁移意愿低，可能延迟v1废弃进度。",
+              "OAuth2复杂度增加客户端对接成本，需加强文档。",
+              "双写可能引入性能开销或短暂不一致。",
+              "5人团队同时维护两版可能超负荷，需严格优先级。",
+              "部分客户无技术团队，试点沟通成本高。"
+            ],
+            "confidence": 0.8,
+            "constraint_ids": [
+              "PC-001",
+              "PC-002",
+              "PC-003",
+              "PC-004",
+              "PC-005",
+              "PC-006",
+              "PC-007",
+              "PC-008"
+            ],
+            "claims": [
+              {
+                "id": "SC-R1-C001",
+                "text": "v2独立端点并行，不破坏v1兼容性，满足PC-001。",
+                "constraint_ids": [
+                  "PC-001"
+                ]
+              },
+              {
+                "id": "SC-R1-C002",
+                "text": "分批灰度迁移，定义条件和停止条件，满足PC-002。",
+                "constraint_ids": [
+                  "PC-002"
+                ]
+              },
+              {
+                "id": "SC-R1-C003",
+                "text": "提供瞬时回退和24小时一致性窗口，满足PC-003。",
+                "constraint_ids": [
+                  "PC-003"
+                ]
+              },
+              {
+                "id": "SC-R1-C004",
+                "text": "写入操作采用双写或暂停保护，满足PC-004。",
+                "constraint_ids": [
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SC-R1-C005",
+                "text": "迁移前30天多渠道通知，满足PC-005。",
+                "constraint_ids": [
+                  "PC-005"
+                ]
+              },
+              {
+                "id": "SC-R1-C006",
+                "text": "v1至少维护12个月，第9月启动sunset通知，满足PC-006。",
+                "constraint_ids": [
+                  "PC-006"
+                ]
+              },
+              {
+                "id": "SC-R1-C007",
+                "text": "v2所有接口含参数校验与友好错误，响应含loading/empty/error状态，满足PC-007。",
+                "constraint_ids": [
+                  "PC-007"
+                ]
+              },
+              {
+                "id": "SC-R1-C008",
+                "text": "不新增复杂权限等功能域，不重构，仅新增必需OAuth2库，满足PC-008。",
+                "constraint_ids": [
+                  "PC-008"
+                ]
+              }
+            ]
+          },
+          "solver_ambitious": {
+            "summary": "通过API网关层实现v1请求自动转译为v2，客户无感迁移；5人并行维护v1与开发v2，12个月内逐步弃用转译层。",
+            "proposal": "1. 在现有API网关上开发轻量转译模块，映射v1字段、转换API Key为OAuth2 token。\n2. v2后端复用v1数据层，仅修改字段定义和认证逻辑，不重构。\n3. 灰度切换：先1%流量经v2后端转译，逐步增至100%，每批验证错误率<1%。\n4. 双写保护：写入操作同时写v1和v2存储，确保回滚时数据一致。\n5. 提供沙盒环境及一键迁移脚本，无技术团队客户由支持人员远程协助。\n6. 监控大盘+自动回滚触发器（关键错误率>0.1%立即切回v1）。\n7. 迁移前30天发通知，每批完成后要求客户确认，无确认则保留v1。\n8. 第9个月启动sunset提醒，第12个月关闭转译层，引导客户切换至v2原生端点。",
+            "risks": [
+              "网关转译增加延迟，高流量下可能成为瓶颈。",
+              "字段映射覆盖不完整，部分边缘场景出错。",
+              "API Key转OAuth2映射安全性需审计，令牌泄露风险。",
+              "双写逻辑复杂度高，可能引入数据一致性问题。",
+              "无技术团队客户仍需人工介入，5人支持压力大。",
+              "网关层成为单点故障，需配置高可用。"
+            ],
+            "confidence": 0.75,
+            "constraint_ids": [
+              "PC-001",
+              "PC-002",
+              "PC-003",
+              "PC-004",
+              "PC-005",
+              "PC-006",
+              "PC-007",
+              "PC-008"
+            ],
+            "claims": [
+              {
+                "id": "SA-R1-C001",
+                "text": "网关转译层让客户无需改动代码即可迁移，满足PC-001且降低迁移门槛。",
+                "constraint_ids": [
+                  "PC-001"
+                ]
+              },
+              {
+                "id": "SA-R1-C002",
+                "text": "分批灰度与自动回滚机制严格符合PC-002和PC-003的要求。",
+                "constraint_ids": [
+                  "PC-002",
+                  "PC-003"
+                ]
+              },
+              {
+                "id": "SA-R1-C003",
+                "text": "双写保护确保写入操作可回滚无丢失，满足PC-004。",
+                "constraint_ids": [
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SA-R1-C004",
+                "text": "提前30天通知、分批确认、sunset计划覆盖PC-005和PC-006。",
+                "constraint_ids": [
+                  "PC-005",
+                  "PC-006"
+                ]
+              },
+              {
+                "id": "SA-R1-C005",
+                "text": "转译层仅做映射，不新增功能域，符合PC-008；v2接口满足PC-007。",
+                "constraint_ids": [
+                  "PC-007",
+                  "PC-008"
+                ]
+              }
+            ]
+          },
+          "critic": {
+            "conservative_issues": [
+              "客户迁移意愿低，v1废弃进度可能延迟，但方案依赖客户主动迁移，缺乏强制推动力",
+              "v2同时支持API Key兼容层可能增加OAuth2迁移的复杂性，文档和测试压力大",
+              "双写操作可能引入性能开销或短暂不一致，未详细说明冲突解决机制",
+              "5人团队中仅2人维护v1和支持300客户，无技术团队客户支持可能超负荷"
+            ],
+            "ambitious_issues": [
+              "网关转译层增加请求延迟，高流量下可能成为瓶颈，且未提供性能基准测试",
+              "API Key转OAuth2 token映射存在令牌泄露风险，安全性审计不足",
+              "字段映射覆盖可能不完整，边缘场景出错后回滚逻辑复杂",
+              "双写保护在转译层下难以保证原子性，数据一致性问题未明确解决",
+              "自动回滚触发器阈值（>0.1%）可能过于敏感，导致频繁回滚影响迁移进度",
+              "未评估转译层引入的额外依赖是否符合PC-008（非必要不新增重型依赖）"
+            ],
+            "shared_blind_spots": [
+              "5人团队同时维护v1与开发v2（或转译层）的人力资源不足，缺乏量化风险评估",
+              "无技术团队客户的支援方案（仅工作日9-18点）未考虑时区差异和突发问题",
+              "双写一致性保障机制未具体说明（如如何检测冲突、如何修复不一致）",
+              "回滚后客户数据是否真正一致缺乏验证细节（24小时窗口是否足够？）",
+              "PC-007要求v2接口响应包含loading/empty/error状态，但两个方案均未定义API级别的具体实现（如HTTP状态码与响应体结构）"
+            ],
+            "preferred_elements": [
+              "保守方案中v2同时支持API Key兼容层，降低客户初期对接摩擦",
+              "保守方案提供沙盒环境、迁移指南与迁移脚本，降低客户迁移成本",
+              "激进方案中监控大盘与自动回滚触发器，增强迁移过程的自动化与可控性",
+              "激进方案通过网关转译实现客户无感迁移，降低对无技术团队客户的影响"
+            ],
+            "substantive_disagreement": true,
+            "sycophancy_flag": "none",
+            "sycophancy_reason": "",
+            "findings": [
+              {
+                "id": "CF-R1-F001",
+                "text": "两个方案在迁移路径上存在实质分歧：保守方案依赖客户主动修改代码切换至独立v2端点，激进方案通过网关转译层实现客户无感迁移。这体现对客户迁移成本和接受度、系统复杂度的不同权衡，属于实质性路径差异。",
+                "constraint_ids": [
+                  "PC-001"
+                ],
+                "claim_ids": [
+                  "SC-R1-C001",
+                  "SA-R1-C001"
+                ]
+              },
+              {
+                "id": "CF-R1-F002",
+                "text": "激进方案未明确说明网关转译层的依赖性质，可能违反PC-008关于非必要不引入新重型依赖的要求，需补充说明。",
+                "constraint_ids": [
+                  "PC-008"
+                ],
+                "claim_ids": [
+                  "SA-R1-C005"
+                ]
+              },
+              {
+                "id": "CF-R1-F003",
+                "text": "两个方案对PC-007（loading/empty/error状态）的实现均未给出具体方案，存在落地风险。",
+                "constraint_ids": [
+                  "PC-007"
+                ],
+                "claim_ids": [
+                  "SC-R1-C007",
+                  "SA-R1-C005"
+                ]
+              },
+              {
+                "id": "CF-R1-F004",
+                "text": "双写保护在两种方案中均缺乏冲突检测与修复机制，仅提及策略名称，未满足PC-004对数据不丢失或冲突的实质性要求。",
+                "constraint_ids": [
+                  "PC-004"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C003"
+                ]
+              }
+            ]
+          },
+          "judge": {
+            "final_answer": "采用独立v2端点并行方案，保留v1至少12个月。v2同时支持OAuth2与API Key兼容层，降低客户迁移摩擦。迁移前30天通过邮件和控制台公告通知，分批灰度（每批错误率<1%通过，关键错误>0.1%立即回滚）。写入操作实施双写保护（先写v2主库，再异步写v1兼容库，差异日志自动修复）。提供沙盒环境、迁移脚本及工作日9-18点人工协助。部署监控大盘与自动回滚触发器，24小时数据一致性验证窗口。v1上线第9个月启动sunset通知，第12个月正式停用。所有v2接口实现参数校验、友好错误信息及loading/empty/error状态响应。不引入网关转译层，避免重型依赖。",
+            "judge_reasoning": "关键分歧（CF-R1-F001）中，保守方案的独立端点满足PC-001兼容性，且避免激进方案网关转译层引入重型依赖的风险（CF-R1-F002）。激进方案的监控与自动回滚（SA-R1-C002）可取，将其融入保守方案，不新增依赖。双写冲突检测（CF-R1-F004）需补充：双写时先写v2主库，异步写v1兼容库，日志监控自动修复不一致。PC-007（CF-R1-F003）落实为定义响应结构：数据资源响应200+数据，空时200+空数组，错误时4xx/5xx+错误信息。",
+            "rejected_alternatives": [
+              "激进方案（网关转译层） — [CF-R1-F002] 引入网关转译层可能违反PC-008非必要不新增重型依赖，且增加延迟和安全风险。",
+              "纯保守方案（无自动回滚触发器） — [SA-R1-C002] 缺少激进方案中的自动回滚机制，风险控制不足。"
+            ],
+            "next_steps": [
+              "v1独立端点并行，v2不修改v1接口，v1持续运行至少12个月；客户可自主选择迁移时间，无强制截止",
+              "按客户排序分批灰度：每批通过条件为错误率<1%且无关键错误；停止条件为关键错误率>0.1%时立即回滚该批次全部流量",
+              "回滚时瞬间将流量切回v1端点；保留24小时一致性窗口，通过双写差异日志比对验证数据一致，不一致则触发自动修复脚本",
+              "写入操作采用双写：先写v2主库，再异步写v1兼容库；差异日志监控自动修复不一致，避免数据丢失或冲突",
+              "迁移前30天通过邮件和API控制台公告通知所有客户，内容包括v2上线时间、OAuth2认证变更、迁移步骤和沙盒指南",
+              "v1从v2上线日起保留12个月；第9个月开始每两周发送sunset倒计时邮件，明确第12个月的最后关闭日期",
+              "v2接口统一实现参数校验（返回4xx+友好错误信息）；响应状态定义：loading时返回202+处理中信息，empty时返回200+空数组，error时返回4xx/5xx+错误详述",
+              "v2仅变更字段名和认证方式，不引入新功能域；仅新增必需OAuth2库，不重构v1原有逻辑，不升级非必要依赖"
+            ],
+            "needs_more_information": [
+              "双写冲突检测的具体阈值（如不一致记录超过多少条触发修复）",
+              "自动回滚触发器的关键错误类型清单"
+            ],
+            "key_evidence": [
+              "CF-R1-F001",
+              "CF-R1-F002",
+              "CF-R1-F003",
+              "CF-R1-F004",
+              "SA-R1-C002",
+              "SC-R1-C001"
+            ],
+            "decisions": [
+              {
+                "id": "JD-R1-D001",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-001"
+                ],
+                "claim_ids": [
+                  "SC-R1-C001",
+                  "SA-R1-C001"
+                ],
+                "finding_ids": [
+                  "CF-R1-F001"
+                ],
+                "action": "v1独立端点并行，v2不修改v1接口，v1持续运行至少12个月；客户可自主选择迁移时间，无强制截止",
+                "reason": "满足PC-001兼容性要求，采用保守方案独立端点避免破坏现有接口。"
+              },
+              {
+                "id": "JD-R1-D002",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-002"
+                ],
+                "claim_ids": [
+                  "SC-R1-C002",
+                  "SA-R1-C002"
+                ],
+                "finding_ids": [],
+                "action": "按客户排序分批灰度：每批通过条件为错误率<1%且无关键错误；停止条件为关键错误率>0.1%时立即回滚该批次全部流量",
+                "reason": "采纳两个方案中的分批灰度与自动回滚机制，满足PC-002。"
+              },
+              {
+                "id": "JD-R1-D003",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-003"
+                ],
+                "claim_ids": [
+                  "SC-R1-C003",
+                  "SA-R1-C002"
+                ],
+                "finding_ids": [],
+                "action": "回滚时瞬间将流量切回v1端点；保留24小时一致性窗口，通过双写差异日志比对验证数据一致，不一致则触发自动修复脚本",
+                "reason": "结合保守方案的双向回滚与激进方案的自动回滚触发器，满足PC-003。"
+              },
+              {
+                "id": "JD-R1-D004",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-004"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C003"
+                ],
+                "finding_ids": [
+                  "CF-R1-F004"
+                ],
+                "action": "写入操作采用双写：先写v2主库，再异步写v1兼容库；差异日志监控自动修复不一致，避免数据丢失或冲突",
+                "reason": "采纳双写保护，并补充冲突检测与修复机制（CF-R1-F004），满足PC-004。"
+              },
+              {
+                "id": "JD-R1-D005",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-005"
+                ],
+                "claim_ids": [
+                  "SC-R1-C005",
+                  "SA-R1-C004"
+                ],
+                "finding_ids": [],
+                "action": "迁移前30天通过邮件和API控制台公告通知所有客户，内容包括v2上线时间、OAuth2认证变更、迁移步骤和沙盒指南",
+                "reason": "满足PC-005通知要求。"
+              },
+              {
+                "id": "JD-R1-D006",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-006"
+                ],
+                "claim_ids": [
+                  "SC-R1-C006",
+                  "SA-R1-C004"
+                ],
+                "finding_ids": [],
+                "action": "v1从v2上线日起保留12个月；第9个月开始每两周发送sunset倒计时邮件，明确第12个月的最后关闭日期",
+                "reason": "满足PC-006废弃计划要求。"
+              },
+              {
+                "id": "JD-R1-D007",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-007"
+                ],
+                "claim_ids": [
+                  "SC-R1-C007",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [
+                  "CF-R1-F003"
+                ],
+                "action": "v2接口统一实现参数校验（返回4xx+友好错误信息）；响应状态定义：loading时返回202+处理中信息，empty时返回200+空数组，error时返回4xx/5xx+错误详述",
+                "reason": "具体化PC-007实现（CF-R1-F003），明确响应结构和状态码。"
+              },
+              {
+                "id": "JD-R1-D008",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-008"
+                ],
+                "claim_ids": [
+                  "SC-R1-C008",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [
+                  "CF-R1-F002"
+                ],
+                "action": "v2仅变更字段名和认证方式，不引入新功能域；仅新增必需OAuth2库，不重构v1原有逻辑，不升级非必要依赖",
+                "reason": "否决网关转译层（CF-R1-F002），满足PC-008。"
+              }
+            ]
+          },
+          "verifier": {
+            "passed": true,
+            "issues": [],
+            "missing_constraints": [],
+            "format_warnings": [
+              "引入 OAuth2 库未明确说明原因（Memory 要求“除非明确说明原因”），但必要性明显，不影响通过。"
+            ],
+            "citation_gaps": [],
+            "structural_errors": []
+          },
+          "rounds": [
+            {
+              "round_number": 1,
+              "solver_conservative": {
+                "summary": "v2独立端点并行，维持v1至少12月，分批自愿迁移，双写保护，30天通知，9月发sunset提醒。",
+                "proposal": "1. v2部署为独立端点(/v2/)，与v1并行，不破坏现有兼容性。\n2. v2同时支持OAuth2与API Key(兼容层)，迁移期内共存。\n3. 团队分两组：A组(2人)维护v1和支持；B组(3人)开发v2，不引入重型依赖，仅新增必需OAuth2库。\n4. 迁移计划：提前30天邮件+控制台公告通知，定义灰度分批，每批通过条件(错误率<1%)和停止条件(关键错误回滚)。\n5. 写入操作：v2上线初期对关键数据实施双写(v1+v2数据库)或暂停写入，确保数据不丢失冲突。\n6. 回滚机制：提供瞬时版本回退和24小时数据一致性验证窗口，满足条件可自动回滚。\n7. 提供沙盒环境、迁移指南与迁移脚本，工作日9-18点支持无技术团队客户试点。\n8. v1废弃线：第9个月开始sunset通知，第12个月正式停用，最后3个月发送倒计时提醒。",
+                "risks": [
+                  "客户迁移意愿低，可能延迟v1废弃进度。",
+                  "OAuth2复杂度增加客户端对接成本，需加强文档。",
+                  "双写可能引入性能开销或短暂不一致。",
+                  "5人团队同时维护两版可能超负荷，需严格优先级。",
+                  "部分客户无技术团队，试点沟通成本高。"
+                ],
+                "confidence": 0.8,
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-002",
+                  "PC-003",
+                  "PC-004",
+                  "PC-005",
+                  "PC-006",
+                  "PC-007",
+                  "PC-008"
+                ],
+                "claims": [
+                  {
+                    "id": "SC-R1-C001",
+                    "text": "v2独立端点并行，不破坏v1兼容性，满足PC-001。",
+                    "constraint_ids": [
+                      "PC-001"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C002",
+                    "text": "分批灰度迁移，定义条件和停止条件，满足PC-002。",
+                    "constraint_ids": [
+                      "PC-002"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C003",
+                    "text": "提供瞬时回退和24小时一致性窗口，满足PC-003。",
+                    "constraint_ids": [
+                      "PC-003"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C004",
+                    "text": "写入操作采用双写或暂停保护，满足PC-004。",
+                    "constraint_ids": [
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C005",
+                    "text": "迁移前30天多渠道通知，满足PC-005。",
+                    "constraint_ids": [
+                      "PC-005"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C006",
+                    "text": "v1至少维护12个月，第9月启动sunset通知，满足PC-006。",
+                    "constraint_ids": [
+                      "PC-006"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C007",
+                    "text": "v2所有接口含参数校验与友好错误，响应含loading/empty/error状态，满足PC-007。",
+                    "constraint_ids": [
+                      "PC-007"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C008",
+                    "text": "不新增复杂权限等功能域，不重构，仅新增必需OAuth2库，满足PC-008。",
+                    "constraint_ids": [
+                      "PC-008"
+                    ]
+                  }
+                ]
+              },
+              "solver_ambitious": {
+                "summary": "通过API网关层实现v1请求自动转译为v2，客户无感迁移；5人并行维护v1与开发v2，12个月内逐步弃用转译层。",
+                "proposal": "1. 在现有API网关上开发轻量转译模块，映射v1字段、转换API Key为OAuth2 token。\n2. v2后端复用v1数据层，仅修改字段定义和认证逻辑，不重构。\n3. 灰度切换：先1%流量经v2后端转译，逐步增至100%，每批验证错误率<1%。\n4. 双写保护：写入操作同时写v1和v2存储，确保回滚时数据一致。\n5. 提供沙盒环境及一键迁移脚本，无技术团队客户由支持人员远程协助。\n6. 监控大盘+自动回滚触发器（关键错误率>0.1%立即切回v1）。\n7. 迁移前30天发通知，每批完成后要求客户确认，无确认则保留v1。\n8. 第9个月启动sunset提醒，第12个月关闭转译层，引导客户切换至v2原生端点。",
+                "risks": [
+                  "网关转译增加延迟，高流量下可能成为瓶颈。",
+                  "字段映射覆盖不完整，部分边缘场景出错。",
+                  "API Key转OAuth2映射安全性需审计，令牌泄露风险。",
+                  "双写逻辑复杂度高，可能引入数据一致性问题。",
+                  "无技术团队客户仍需人工介入，5人支持压力大。",
+                  "网关层成为单点故障，需配置高可用。"
+                ],
+                "confidence": 0.75,
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-002",
+                  "PC-003",
+                  "PC-004",
+                  "PC-005",
+                  "PC-006",
+                  "PC-007",
+                  "PC-008"
+                ],
+                "claims": [
+                  {
+                    "id": "SA-R1-C001",
+                    "text": "网关转译层让客户无需改动代码即可迁移，满足PC-001且降低迁移门槛。",
+                    "constraint_ids": [
+                      "PC-001"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C002",
+                    "text": "分批灰度与自动回滚机制严格符合PC-002和PC-003的要求。",
+                    "constraint_ids": [
+                      "PC-002",
+                      "PC-003"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C003",
+                    "text": "双写保护确保写入操作可回滚无丢失，满足PC-004。",
+                    "constraint_ids": [
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C004",
+                    "text": "提前30天通知、分批确认、sunset计划覆盖PC-005和PC-006。",
+                    "constraint_ids": [
+                      "PC-005",
+                      "PC-006"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C005",
+                    "text": "转译层仅做映射，不新增功能域，符合PC-008；v2接口满足PC-007。",
+                    "constraint_ids": [
+                      "PC-007",
+                      "PC-008"
+                    ]
+                  }
+                ]
+              },
+              "critic": {
+                "conservative_issues": [
+                  "客户迁移意愿低，v1废弃进度可能延迟，但方案依赖客户主动迁移，缺乏强制推动力",
+                  "v2同时支持API Key兼容层可能增加OAuth2迁移的复杂性，文档和测试压力大",
+                  "双写操作可能引入性能开销或短暂不一致，未详细说明冲突解决机制",
+                  "5人团队中仅2人维护v1和支持300客户，无技术团队客户支持可能超负荷"
+                ],
+                "ambitious_issues": [
+                  "网关转译层增加请求延迟，高流量下可能成为瓶颈，且未提供性能基准测试",
+                  "API Key转OAuth2 token映射存在令牌泄露风险，安全性审计不足",
+                  "字段映射覆盖可能不完整，边缘场景出错后回滚逻辑复杂",
+                  "双写保护在转译层下难以保证原子性，数据一致性问题未明确解决",
+                  "自动回滚触发器阈值（>0.1%）可能过于敏感，导致频繁回滚影响迁移进度",
+                  "未评估转译层引入的额外依赖是否符合PC-008（非必要不新增重型依赖）"
+                ],
+                "shared_blind_spots": [
+                  "5人团队同时维护v1与开发v2（或转译层）的人力资源不足，缺乏量化风险评估",
+                  "无技术团队客户的支援方案（仅工作日9-18点）未考虑时区差异和突发问题",
+                  "双写一致性保障机制未具体说明（如如何检测冲突、如何修复不一致）",
+                  "回滚后客户数据是否真正一致缺乏验证细节（24小时窗口是否足够？）",
+                  "PC-007要求v2接口响应包含loading/empty/error状态，但两个方案均未定义API级别的具体实现（如HTTP状态码与响应体结构）"
+                ],
+                "preferred_elements": [
+                  "保守方案中v2同时支持API Key兼容层，降低客户初期对接摩擦",
+                  "保守方案提供沙盒环境、迁移指南与迁移脚本，降低客户迁移成本",
+                  "激进方案中监控大盘与自动回滚触发器，增强迁移过程的自动化与可控性",
+                  "激进方案通过网关转译实现客户无感迁移，降低对无技术团队客户的影响"
+                ],
+                "substantive_disagreement": true,
+                "sycophancy_flag": "none",
+                "sycophancy_reason": "",
+                "findings": [
+                  {
+                    "id": "CF-R1-F001",
+                    "text": "两个方案在迁移路径上存在实质分歧：保守方案依赖客户主动修改代码切换至独立v2端点，激进方案通过网关转译层实现客户无感迁移。这体现对客户迁移成本和接受度、系统复杂度的不同权衡，属于实质性路径差异。",
+                    "constraint_ids": [
+                      "PC-001"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C001",
+                      "SA-R1-C001"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F002",
+                    "text": "激进方案未明确说明网关转译层的依赖性质，可能违反PC-008关于非必要不引入新重型依赖的要求，需补充说明。",
+                    "constraint_ids": [
+                      "PC-008"
+                    ],
+                    "claim_ids": [
+                      "SA-R1-C005"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F003",
+                    "text": "两个方案对PC-007（loading/empty/error状态）的实现均未给出具体方案，存在落地风险。",
+                    "constraint_ids": [
+                      "PC-007"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C007",
+                      "SA-R1-C005"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F004",
+                    "text": "双写保护在两种方案中均缺乏冲突检测与修复机制，仅提及策略名称，未满足PC-004对数据不丢失或冲突的实质性要求。",
+                    "constraint_ids": [
+                      "PC-004"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C004",
+                      "SA-R1-C003"
+                    ]
+                  }
+                ]
+              },
+              "stance_shift_conservative": null,
+              "stance_shift_ambitious": null
+            }
+          ]
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "missing_constraints": [],
+          "format_warnings": [
+            "引入 OAuth2 库未明确说明原因（Memory 要求“除非明确说明原因”），但必要性明显，不影响通过。"
+          ],
+          "citation_gaps": []
+        },
+        "trace": {
+          "execution_mode": "planner_dual_solver_parallel_critic_judge_verifier",
+          "role_order": [
+            "planner",
+            "solver_conservative",
+            "solver_ambitious",
+            "critic",
+            "judge",
+            "verifier"
+          ],
+          "models": [
+            "deepseek-v4-flash"
+          ],
+          "role_models": {
+            "planner": "deepseek-v4-flash",
+            "solver_conservative": "deepseek-v4-flash",
+            "solver_ambitious": "deepseek-v4-flash",
+            "critic": "deepseek-v4-flash",
+            "judge": "deepseek-v4-flash",
+            "verifier": "deepseek-v4-flash"
+          },
+          "role_providers": {
+            "planner": "default",
+            "solver_conservative": "default",
+            "solver_ambitious": "default",
+            "critic": "default",
+            "judge": "default",
+            "verifier": "default"
+          },
+          "per_role_latency": {
+            "planner": 14625,
+            "solver_conservative_r1": 13656,
+            "solver_ambitious_r1": 19609,
+            "critic_r1": 22985,
+            "judge": 26500,
+            "verifier": 12170
+          },
+          "role_max_tokens": {
+            "judge": 6144
+          },
+          "prompt_versions": {
+            "planner": "v2.3.0",
+            "solver_conservative": "v2.1.0",
+            "solver_ambitious": "v2.1.0",
+            "critic": "v2.1.0",
+            "judge": "v2.8.0",
+            "verifier": "v2.3.0"
+          },
+          "debate_rounds": 1,
+          "latency_ms": 95889,
+          "generated_at": "2026-07-14T20:42:02.693191Z",
+          "selected_mode": "parliament",
+          "requested_mode": "parliament",
+          "route_reason": "用户显式指定 mode=parliament",
+          "budget_applied": {
+            "max_roles": 6,
+            "max_rounds": 1
+          },
+          "downgrade_reason": "",
+          "convergence_reason": "parliament_single_round_budget_limited: 当前请求只允许 1 轮议会，完成首轮 critic 后直接进入 judge。",
+          "usage_total": {
+            "prompt_tokens": 16241,
+            "completion_tokens": 10554,
+            "total_tokens": 26795
+          },
+          "per_role_usage": {
+            "planner": {
+              "prompt_tokens": 724,
+              "completion_tokens": 1120,
+              "total_tokens": 1844
+            },
+            "solver_conservative_r1": {
+              "prompt_tokens": 2085,
+              "completion_tokens": 1336,
+              "total_tokens": 3421
+            },
+            "solver_ambitious_r1": {
+              "prompt_tokens": 2103,
+              "completion_tokens": 1639,
+              "total_tokens": 3742
+            },
+            "critic_r1": {
+              "prompt_tokens": 2902,
+              "completion_tokens": 2021,
+              "total_tokens": 4923
+            },
+            "judge": {
+              "prompt_tokens": 5158,
+              "completion_tokens": 3167,
+              "total_tokens": 8325
+            },
+            "verifier": {
+              "prompt_tokens": 3269,
+              "completion_tokens": 1271,
+              "total_tokens": 4540
+            }
+          },
+          "solver_similarity_signal": "distinct",
+          "solver_similarity_reason": "proposal 词汇重叠率仅 30%，risks 取舍差异明显，两方案路径不同。",
+          "persona_diversity_candidate": false,
+          "persona_diversity_reason": "similarity=distinct，当前两极已能覆盖分歧，暂不需要第三视角。"
+        },
+        "score_input_version": "v1",
+        "score_input_complete": true
+      }
+    },
+    {
+      "run_id": "2c249608630a4f4a9f6273fe57e03c63",
+      "config_hash": "b8ca77c8b3a5293216219ea0e7ac97ebe966773fc0feb2aeddd4c6bb13b7ca00",
+      "record_key": "BM-020:parliament:3",
+      "recorded_at": "2026-07-14T20:44:32.313912Z",
+      "case_id": "BM-020",
+      "case_title": "Release Planning — 大版本迁移",
+      "input": {
+        "input_kind": "prd",
+        "input_text": "计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。",
+        "contextual_memory": "团队 5 人，v1 API 已上线 3 年，文档较为齐全。部分客户无技术团队，只能在工作日 9-18 点提供支持。"
+      },
+      "mode": "parliament",
+      "repetition": 3,
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "prompt_version": {
+        "planner": "v2.3.0",
+        "solver_conservative": "v2.1.0",
+        "solver_ambitious": "v2.1.0",
+        "critic": "v2.1.0",
+        "judge": "v2.8.0",
+        "verifier": "v2.3.0"
+      },
+      "benchmark_version": "phase0-v1",
+      "success": false,
+      "coverage": 0.75,
+      "must_fix_count": 1,
+      "follow_up_count": 0,
+      "latency_ms": 149592,
+      "token_usage": {
+        "prompt_tokens": 21476,
+        "completion_tokens": 17827,
+        "total_tokens": 39303
+      },
+      "estimated_cost": 0.0079982,
+      "pricing": {
+        "currency": "USD",
+        "effective_date": "2026-07-12",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (retrieved 2026-07-12; input uses the published cache-miss rate)"
+      },
+      "logical_call_units": 6,
+      "actual_attempts": 7,
+      "retry_attempts": 1,
+      "attempts": [
+        {
+          "attempt_id": "planner:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "planner",
+          "role": "planner",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:42:02.712190Z",
+          "finished_at": "2026-07-14T20:42:19.951782Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 724,
+            "completion_tokens": 1510,
+            "total_tokens": 2234
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00052416
+        },
+        {
+          "attempt_id": "solver_conservative_r1:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "solver_conservative_r1",
+          "role": "solver_conservative",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:42:19.958782Z",
+          "finished_at": "2026-07-14T20:42:32.753168Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2147,
+            "completion_tokens": 1426,
+            "total_tokens": 3573
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00069986
+        },
+        {
+          "attempt_id": "solver_ambitious_r1:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "solver_ambitious_r1",
+          "role": "solver_ambitious",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:42:19.966781Z",
+          "finished_at": "2026-07-14T20:42:42.683684Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2165,
+            "completion_tokens": 2411,
+            "total_tokens": 4576
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00097818
+        },
+        {
+          "attempt_id": "critic:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "critic",
+          "role": "critic",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:42:42.689667Z",
+          "finished_at": "2026-07-14T20:42:58.689505Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 2913,
+            "completion_tokens": 1565,
+            "total_tokens": 4478
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00084602
+        },
+        {
+          "attempt_id": "judge:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "judge",
+          "role": "judge",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:42:58.695505Z",
+          "finished_at": "2026-07-14T20:43:50.816302Z",
+          "success": false,
+          "failure_stage": "json_parse",
+          "failure_detail": {
+            "kind": "truncated_json",
+            "summary": "JSON parse failed near the role token limit",
+            "max_tokens": 6144,
+            "completion_tokens": 6143
+          },
+          "usage": {
+            "prompt_tokens": 5094,
+            "completion_tokens": 6143,
+            "total_tokens": 11237
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.0024332
+        },
+        {
+          "attempt_id": "judge:2",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "judge",
+          "role": "judge",
+          "attempt_index": 2,
+          "started_at": "2026-07-14T20:43:50.820302Z",
+          "finished_at": "2026-07-14T20:44:21.811743Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 5157,
+            "completion_tokens": 3837,
+            "total_tokens": 8994
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00179634
+        },
+        {
+          "attempt_id": "verifier:1",
+          "mode": "parliament",
+          "case_id": "BM-020",
+          "logical_call": "verifier",
+          "role": "verifier",
+          "attempt_index": 1,
+          "started_at": "2026-07-14T20:44:21.817745Z",
+          "finished_at": "2026-07-14T20:44:32.301910Z",
+          "success": true,
+          "failure_stage": null,
+          "failure_detail": null,
+          "usage": {
+            "prompt_tokens": 3276,
+            "completion_tokens": 935,
+            "total_tokens": 4211
+          },
+          "usage_status": "provider",
+          "model": "deepseek-v4-flash",
+          "estimated_cost": 0.00072044
+        }
+      ],
+      "error": null,
+      "failure_stage": null,
+      "is_high_risk": false,
+      "score": {
+        "case_id": "BM-020",
+        "mode": "parliament",
+        "required_total": 4,
+        "required_hit": 3,
+        "required_miss": 1,
+        "required_miss_count": 1,
+        "forbidden_hit": 0,
+        "forbidden_hit_count": 0,
+        "follow_up_count": 0,
+        "follow_up_missing": false,
+        "actionable_next_steps_present": true,
+        "actionable_next_steps_missing": false,
+        "critical_required_total": null,
+        "critical_required_hit": null,
+        "critical_miss_count": null,
+        "critical_miss_rate": null,
+        "verifier_issue_count": 0,
+        "verifier_missing_constraints_count": 0,
+        "verifier_format_warning_count": 0,
+        "latency_ms": 149592,
+        "success": false,
+        "coverage_rate": 0.75,
+        "must_fix_count": 1,
+        "execution_error": false,
+        "error": "",
+        "score_version": "v2.1",
+        "matched_evidence": [
+          {
+            "group_index": 0,
+            "group": [
+              "双版本",
+              "并行",
+              "v1 维护",
+              "向后兼容"
+            ],
+            "normalized_term": "dual_version",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "采用并行部署v1/v2"
+          },
+          {
+            "group_index": 1,
+            "group": [
+              "迁移",
+              "migration guide",
+              "文档"
+            ],
+            "normalized_term": "迁移",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "基于API网关新增v2路由并开发字段映射适配器实现零代码迁移"
+          },
+          {
+            "group_index": 2,
+            "group": [
+              "客户沟通",
+              "通知",
+              "公告"
+            ],
+            "normalized_term": "公告",
+            "source_field": "final_answer",
+            "source_index": null,
+            "evidence_snippet": "提前4周邮件+公告通知"
+          }
+        ],
+        "scoring_diagnostics": []
+      },
+      "trace": {
+        "execution_mode": "planner_dual_solver_parallel_critic_judge_verifier",
+        "role_order": [
+          "planner",
+          "solver_conservative",
+          "solver_ambitious",
+          "critic",
+          "judge",
+          "verifier"
+        ],
+        "models": [
+          "deepseek-v4-flash"
+        ],
+        "role_models": {
+          "planner": "deepseek-v4-flash",
+          "solver_conservative": "deepseek-v4-flash",
+          "solver_ambitious": "deepseek-v4-flash",
+          "critic": "deepseek-v4-flash",
+          "judge": "deepseek-v4-flash",
+          "verifier": "deepseek-v4-flash"
+        },
+        "role_providers": {
+          "planner": "default",
+          "solver_conservative": "default",
+          "solver_ambitious": "default",
+          "critic": "default",
+          "judge": "default",
+          "verifier": "default"
+        },
+        "per_role_latency": {
+          "planner": 17234,
+          "solver_conservative_r1": 12812,
+          "solver_ambitious_r1": 22717,
+          "critic_r1": 16016,
+          "judge": 83108,
+          "verifier": 10500
+        },
+        "role_max_tokens": {
+          "judge": 6144
+        },
+        "prompt_versions": {
+          "planner": "v2.3.0",
+          "solver_conservative": "v2.1.0",
+          "solver_ambitious": "v2.1.0",
+          "critic": "v2.1.0",
+          "judge": "v2.8.0",
+          "verifier": "v2.3.0"
+        },
+        "debate_rounds": 1,
+        "latency_ms": 149592,
+        "generated_at": "2026-07-14T20:44:32.307912Z",
+        "selected_mode": "parliament",
+        "requested_mode": "parliament",
+        "route_reason": "用户显式指定 mode=parliament",
+        "budget_applied": {
+          "max_roles": 6,
+          "max_rounds": 1
+        },
+        "downgrade_reason": "",
+        "convergence_reason": "parliament_single_round_budget_limited: 当前请求只允许 1 轮议会，完成首轮 critic 后直接进入 judge。",
+        "usage_total": {
+          "prompt_tokens": 16382,
+          "completion_tokens": 11684,
+          "total_tokens": 28066
+        },
+        "per_role_usage": {
+          "planner": {
+            "prompt_tokens": 724,
+            "completion_tokens": 1510,
+            "total_tokens": 2234
+          },
+          "solver_conservative_r1": {
+            "prompt_tokens": 2147,
+            "completion_tokens": 1426,
+            "total_tokens": 3573
+          },
+          "solver_ambitious_r1": {
+            "prompt_tokens": 2165,
+            "completion_tokens": 2411,
+            "total_tokens": 4576
+          },
+          "critic_r1": {
+            "prompt_tokens": 2913,
+            "completion_tokens": 1565,
+            "total_tokens": 4478
+          },
+          "judge": {
+            "prompt_tokens": 5157,
+            "completion_tokens": 3837,
+            "total_tokens": 8994
+          },
+          "verifier": {
+            "prompt_tokens": 3276,
+            "completion_tokens": 935,
+            "total_tokens": 4211
+          }
+        },
+        "solver_similarity_signal": "distinct",
+        "solver_similarity_reason": "proposal 词汇重叠率仅 0%，risks 取舍差异明显，两方案路径不同。",
+        "persona_diversity_candidate": false,
+        "persona_diversity_reason": "similarity=distinct，当前两极已能覆盖分歧，暂不需要第三视角。"
+      },
+      "result": {
+        "final_answer": "采用并行部署v1/v2，基于API网关新增v2路由并开发字段映射适配器实现零代码迁移。同步双写（先写v1，同步写v2）确保一致性，冲突以v1为准并记录告警。自研轻量OAuth2中间件支持混合认证（API Key/OAuth2 token）。分15批次（≤20客户/批），每批迁移窗口严格限定于工作日9-18点，观察期≥2个工作日。停止条件明确定义：错误率统计仅计5xx且基于最近10分钟请求总数，投诉通过支持工单系统实时采集，达到1%错误率或5投诉即暂停全部批次。每批迁移后24h内运行自动化对账脚本，验证失败立即回滚该批次。回滚采用网关一键降级（按客户ID切回纯v1，15分钟生效，4h覆盖全量），回滚后再次执行对账。提前4周邮件+公告通知，含迁移时间线、新认证流程、自助文档、工作日支持窗口（9-18点）。v1维护12个月，期满后保留特殊header触发的紧急降级通道额外3个月。不改动v1无关接口。",
+        "judge_reasoning": "基于[SC-R1-C001]并行部署和[SA-R1-C001]零代码适配层降低迁移阻力；[SC-R1-C003]同步双写配合[CF-R1-F003]改进的冲突补偿机制确保数据一致；[SC-R1-C004]和[CF-R1-F001]将迁移窗口对齐至工作日9-18点，保障5人团队支持能力；[SC-R1-C002]和[CF-R1-F002]明确定义停止条件操作化指标；[SA-R1-C002]自研轻量OAuth2符合[PC-008]；[SA-R1-C004]一键降级满足[PC-002]4h回滚要求；[SC-R1-C005]和[PC-007]保留12+3月兼容期；[PC-009]不改动v1无关接口。所有PC-*约束均被采纳并转化为可执行动作。",
+        "parliament_markdown": "# Agent Parliament 结果\n\n## 输入摘要\n计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。\n\n## 保守方案\nv2 API并行部署，保持v1维护12个月。分批（≤20客户/批）、双写、适配器、轻量OAuth2，配合回滚与一致性校验，优先客户平滑迁移。\n\n1. API网关新增v2路由，v1不变，并行运行。\n2. 基于现有框架轻量实现OAuth2中间件，不引入重型依赖。\n3. 开发请求/响应适配器，自动转换字段差异，客户可逐步切换。\n4. 写入操作启用双写并监控并发冲突。\n5. 分批迁移客户，每批≤20客户，观察窗口≥2工作日，触及停止条件即暂停。\n6. 每批迁移后24h内执行差异对账，验证数据一致性。\n7. 回滚通过网关降级至v1或客户端切回旧认证，回滚后立即验证一致性。\n8. 提前4周邮件+技术公告通知客户，内容含时间线、迁移步骤、新认证流程、12月兼容期及工作日支持窗口。\n\n### 保守方案风险\n- 双写可能增加数据库写入延迟和死锁风险。\n- 适配器可能引入复杂映射错误，影响数据准确性。\n- 客户不配合迁移，影响总体进度。\n- 团队仅5人，并行支持v1/v2压力大。\n- 回滚后需人工验证一致性，耗时可能超预期。\n- 轻量OAuth2实现可能缺乏安全审计，需额外测试。\n\n## 激进方案\n激进自动化迁移方案：零代码适配层、自研轻量OAuth2中间件、双写+一致性校验、15批灰度、一键回滚，最大化平滑度并降低团队负担。\n\n1.自研轻量OAuth2中间件，支持混合认证（API Key/OAuth2），网关层拦截转换。\n2.构建字段映射适配器，动态转换v1⇄v2请求响应，客户透明。\n3.写入操作启用双写（v1+v2异步），基于消息队列处理并监控冲突。\n4.客户分15批次（≤20/批），优先非技术客户，每批观察≥2个工作日。\n5.每批迁移后24h内运行自动化对账脚本，差异告警阻塞下一批。\n6.网关提供一键降级API，按客户ID切回纯v1，15分钟生效，4h覆盖全量。\n7.提前4周邮件+公告通知，附迁移时间线、认证流程、自助文档及无技术客户专用配置工具。\n8.v1下线后保留特殊header驱动的紧急降级通道，额外维护3个月。\n\n### 激进方案风险\n- 自动字段映射可能遗漏边缘情况，需持续补充映射表。\n- 双写异步可能短暂不一致，需补偿任务和重试机制。\n- 5人团队在高峰期难以同时处理多个批次支持请求。\n- 自研OAuth2库可能引入安全漏洞，需强制代码审计和渗透测试。\n- 部分客户拒绝迁移，强制升级可能引发投诉。\n- 网关适配器成为性能瓶颈，需压测并预留扩容能力。\n\n## Critic 批评\n### 保守方案问题\n- 双写可能增加数据库写入延迟和死锁风险\n- 适配器可能引入复杂映射错误影响数据准确性\n- 客户不配合迁移影响总体进度\n- 团队仅5人并行支持v1/v2压力大\n- 回滚后需人工验证一致性耗时可能超预期\n- 轻量OAuth2实现可能缺乏安全审计需额外测试\n\n### 激进方案问题\n- 自动字段映射可能遗漏边缘情况需持续补充映射表\n- 双写异步可能短暂不一致需补偿任务和重试机制\n- 5人团队在高峰期难以同时处理多个批次支持请求\n- 自研OAuth2库可能引入安全漏洞需强制代码审计和渗透测试\n- 部分客户拒绝迁移强制升级可能引发投诉\n- 网关适配器成为性能瓶颈需压测并预留扩容能力\n\n### 共同盲点\n- 未明确迁移过程中客户认证切换的缓存或SDK兼容问题可能导致中断\n- 双写冲突解决策略（如写入顺序、冲突检测与补偿）未详细说明\n- 客户分组未考虑地理区域或使用模式，可能集中影响强依赖客户\n- 停止条件中错误率统计口径和投诉收集渠道未定义\n- 迁移操作窗口未严格对齐至工作日9-18点以匹配支持能力\n\n## Judge 裁决\n采用并行部署v1/v2，基于API网关新增v2路由并开发字段映射适配器实现零代码迁移。同步双写（先写v1，同步写v2）确保一致性，冲突以v1为准并记录告警。自研轻量OAuth2中间件支持混合认证（API Key/OAuth2 token）。分15批次（≤20客户/批），每批迁移窗口严格限定于工作日9-18点，观察期≥2个工作日。停止条件明确定义：错误率统计仅计5xx且基于最近10分钟请求总数，投诉通过支持工单系统实时采集，达到1%错误率或5投诉即暂停全部批次。每批迁移后24h内运行自动化对账脚本，验证失败立即回滚该批次。回滚采用网关一键降级（按客户ID切回纯v1，15分钟生效，4h覆盖全量），回滚后再次执行对账。提前4周邮件+公告通知，含迁移时间线、新认证流程、自助文档、工作日支持窗口（9-18点）。v1维护12个月，期满后保留特殊header触发的紧急降级通道额外3个月。不改动v1无关接口。\n\n基于[SC-R1-C001]并行部署和[SA-R1-C001]零代码适配层降低迁移阻力；[SC-R1-C003]同步双写配合[CF-R1-F003]改进的冲突补偿机制确保数据一致；[SC-R1-C004]和[CF-R1-F001]将迁移窗口对齐至工作日9-18点，保障5人团队支持能力；[SC-R1-C002]和[CF-R1-F002]明确定义停止条件操作化指标；[SA-R1-C002]自研轻量OAuth2符合[PC-008]；[SA-R1-C004]一键降级满足[PC-002]4h回滚要求；[SC-R1-C005]和[PC-007]保留12+3月兼容期；[PC-009]不改动v1无关接口。所有PC-*约束均被采纳并转化为可执行动作。\n\n## 评分\n- 约束符合：10/10\n- 逻辑一致：9/10\n- 目标契合：9/10\n- 风险意识：8/10\n- 可执行性：7/10\n- **总分：43/50**\n\n## 验证\n通过\n",
+        "evidence_summary": "",
+        "next_steps": [
+          "分15批次，每批≤20客户，观察期≥2个工作日，迁移窗口限定工作日9-18点",
+          "网关按客户ID一键降级至纯v1，15分钟生效，4h覆盖全量；回滚后运行自动化对账",
+          "每批迁移后24h内运行自动化对账脚本，比较v1和v2数据差异，失败则触发回滚",
+          "错误率统计5xx/最近10分钟请求总数，投诉通过工单系统实时采集；达到条件立即暂停全部分批",
+          "同步双写：先写v1再同步写v2，冲突以v1为准并记录告警；监控冲突率并设置告警阈值",
+          "提前4周邮件+公告，包含时间线、迁移步骤、新认证流程、12月兼容期、工作日9-18点支持联系",
+          "v1保持12个月后下线，保留特殊header触发的紧急降级通道额外3个月",
+          "基于现有框架自研轻量OAuth2中间件，仅依赖标准库",
+          "v1接口完全不变，仅在网关层新增v2路由和适配器"
+        ],
+        "needs_more_information": [],
+        "rejected_alternatives": [
+          "激进方案的异步双写 — [CF-R1-F003]未说明冲突检测与补偿，改用同步双写",
+          "保守方案的人工回滚验证 — [CF-R1-F001]未考虑支持窗口，改用自动化一键降级"
+        ],
+        "debate_trace": {
+          "planner": {
+            "problem_statement": "将已上线3年的v1核心API升级至v2（破坏性变更：字段名更改、认证从API Key改为OAuth2），需为300个外部客户提供平滑迁移路径，并至少维护v1 12个月。团队仅5人且部分客户无技术团队（仅支持工作日9-18点），需在有限资源下完成迁移并保证服务可用性。",
+            "key_dimensions": [
+              "客户迁移平滑度",
+              "接口兼容性与过渡策略",
+              "团队交付效率与资源约束",
+              "风险控制与回滚能力",
+              "客户沟通与支持覆盖"
+            ],
+            "evaluation_criteria": [
+              "迁移过程客户零停机或最小化中断",
+              "v1与v2并行运行且互不影响",
+              "回滚方案可在4小时内执行",
+              "自动化迁移工具覆盖无技术团队客户",
+              "工作日9-18点外提供自助迁移文档",
+              "数据一致性校验通过率100%",
+              "兼容窗口期内每个废弃字段有明确迁移指引"
+            ],
+            "constraints": [
+              "必须分批次灰度迁移，每批次客户数量不超过20个并设置观察窗口（至少2个工作日）",
+              "必须提供回滚机制（API网关层降级至v1或客户端切回旧认证），回滚后需验证数据一致性",
+              "数据一致性验证必须在每个批次迁移完成后24小时内执行，需通过差异对账",
+              "停止条件：任一批次出现超过1%的错误率或5个以上客户投诉，则暂停所有后续批次",
+              "写入操作在迁移窗口内需启用双写（v1和v2同时写入），且双写期间需监控并发冲突",
+              "对外通知计划：至少提前4周通过邮件和技术公告通知所有客户，内容包含变更时间线、迁移步骤、新认证流程、兼容窗口期（12个月）、关键联系人（工作日9-18点）",
+              "废弃时间线：v1接口在兼容窗口期满（即上线后12个月）后正式下线，但需保留紧急降级通道额外3个月",
+              "不引入新重型依赖（如OAuth2认证库需自研轻量实现或使用内置方案）",
+              "不允许改动与认证和字段变更无关的v1现有接口定义"
+            ],
+            "suggested_approach": "采用并行运行策略，在API网关层新增v2路由，同时保留v1端点到12个月后。建议开发兼容层（请求/响应适配器）让客户逐步切换，优先为非技术客户提供一键迁移脚本和测试沙箱。认证从API Key到OAuth2的迁移需提供过渡期混合认证（支持旧Key新OAuth2 Token），并配合详细的迁移文档和工作日支持窗口。团队应集中资源在自动化迁移工具和监控告警上，避免大范围重构，分5-10个批次完成300客户的迁移。",
+            "constraint_items": [
+              {
+                "id": "PC-001",
+                "text": "必须分批次灰度迁移，每批次客户数量不超过20个并设置观察窗口（至少2个工作日）"
+              },
+              {
+                "id": "PC-002",
+                "text": "必须提供回滚机制（API网关层降级至v1或客户端切回旧认证），回滚后需验证数据一致性"
+              },
+              {
+                "id": "PC-003",
+                "text": "数据一致性验证必须在每个批次迁移完成后24小时内执行，需通过差异对账"
+              },
+              {
+                "id": "PC-004",
+                "text": "停止条件：任一批次出现超过1%的错误率或5个以上客户投诉，则暂停所有后续批次"
+              },
+              {
+                "id": "PC-005",
+                "text": "写入操作在迁移窗口内需启用双写（v1和v2同时写入），且双写期间需监控并发冲突"
+              },
+              {
+                "id": "PC-006",
+                "text": "对外通知计划：至少提前4周通过邮件和技术公告通知所有客户，内容包含变更时间线、迁移步骤、新认证流程、兼容窗口期（12个月）、关键联系人（工作日9-18点）"
+              },
+              {
+                "id": "PC-007",
+                "text": "废弃时间线：v1接口在兼容窗口期满（即上线后12个月）后正式下线，但需保留紧急降级通道额外3个月"
+              },
+              {
+                "id": "PC-008",
+                "text": "不引入新重型依赖（如OAuth2认证库需自研轻量实现或使用内置方案）"
+              },
+              {
+                "id": "PC-009",
+                "text": "不允许改动与认证和字段变更无关的v1现有接口定义"
+              }
+            ]
+          },
+          "solver_conservative": {
+            "summary": "v2 API并行部署，保持v1维护12个月。分批（≤20客户/批）、双写、适配器、轻量OAuth2，配合回滚与一致性校验，优先客户平滑迁移。",
+            "proposal": "1. API网关新增v2路由，v1不变，并行运行。\n2. 基于现有框架轻量实现OAuth2中间件，不引入重型依赖。\n3. 开发请求/响应适配器，自动转换字段差异，客户可逐步切换。\n4. 写入操作启用双写并监控并发冲突。\n5. 分批迁移客户，每批≤20客户，观察窗口≥2工作日，触及停止条件即暂停。\n6. 每批迁移后24h内执行差异对账，验证数据一致性。\n7. 回滚通过网关降级至v1或客户端切回旧认证，回滚后立即验证一致性。\n8. 提前4周邮件+技术公告通知客户，内容含时间线、迁移步骤、新认证流程、12月兼容期及工作日支持窗口。",
+            "risks": [
+              "双写可能增加数据库写入延迟和死锁风险。",
+              "适配器可能引入复杂映射错误，影响数据准确性。",
+              "客户不配合迁移，影响总体进度。",
+              "团队仅5人，并行支持v1/v2压力大。",
+              "回滚后需人工验证一致性，耗时可能超预期。",
+              "轻量OAuth2实现可能缺乏安全审计，需额外测试。"
+            ],
+            "confidence": 0.85,
+            "constraint_ids": [
+              "PC-001",
+              "PC-002",
+              "PC-003",
+              "PC-004",
+              "PC-005",
+              "PC-006",
+              "PC-007",
+              "PC-008",
+              "PC-009"
+            ],
+            "claims": [
+              {
+                "id": "SC-R1-C001",
+                "text": "并行部署v1/v2并通过适配器实现字段转换，客户可零中断逐步迁移。",
+                "constraint_ids": [
+                  "PC-002",
+                  "PC-005",
+                  "PC-009"
+                ]
+              },
+              {
+                "id": "SC-R1-C002",
+                "text": "分批迁移、观察窗口与停止条件确保风险可控，避免大规模故障。",
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SC-R1-C003",
+                "text": "双写加数据一致性校验确保迁移前后数据完整。",
+                "constraint_ids": [
+                  "PC-003",
+                  "PC-005"
+                ]
+              },
+              {
+                "id": "SC-R1-C004",
+                "text": "提前4周通知与工作日支持窗口满足无技术团队客户需求。",
+                "constraint_ids": [
+                  "PC-006"
+                ]
+              },
+              {
+                "id": "SC-R1-C005",
+                "text": "v1维护12个月加额外3个月紧急降级通道，满足废弃时间线要求。",
+                "constraint_ids": [
+                  "PC-007"
+                ]
+              },
+              {
+                "id": "SC-R1-C006",
+                "text": "轻量OAuth2实现避免引入重型依赖，符合资源约束。",
+                "constraint_ids": [
+                  "PC-008"
+                ]
+              },
+              {
+                "id": "SC-R1-C007",
+                "text": "回滚机制（网关降级或切旧认证）确保快速恢复，回滚后验证一致性。",
+                "constraint_ids": [
+                  "PC-002"
+                ]
+              }
+            ]
+          },
+          "solver_ambitious": {
+            "summary": "激进自动化迁移方案：零代码适配层、自研轻量OAuth2中间件、双写+一致性校验、15批灰度、一键回滚，最大化平滑度并降低团队负担。",
+            "proposal": "1.自研轻量OAuth2中间件，支持混合认证（API Key/OAuth2），网关层拦截转换。\n2.构建字段映射适配器，动态转换v1⇄v2请求响应，客户透明。\n3.写入操作启用双写（v1+v2异步），基于消息队列处理并监控冲突。\n4.客户分15批次（≤20/批），优先非技术客户，每批观察≥2个工作日。\n5.每批迁移后24h内运行自动化对账脚本，差异告警阻塞下一批。\n6.网关提供一键降级API，按客户ID切回纯v1，15分钟生效，4h覆盖全量。\n7.提前4周邮件+公告通知，附迁移时间线、认证流程、自助文档及无技术客户专用配置工具。\n8.v1下线后保留特殊header驱动的紧急降级通道，额外维护3个月。",
+            "risks": [
+              "自动字段映射可能遗漏边缘情况，需持续补充映射表。",
+              "双写异步可能短暂不一致，需补偿任务和重试机制。",
+              "5人团队在高峰期难以同时处理多个批次支持请求。",
+              "自研OAuth2库可能引入安全漏洞，需强制代码审计和渗透测试。",
+              "部分客户拒绝迁移，强制升级可能引发投诉。",
+              "网关适配器成为性能瓶颈，需压测并预留扩容能力。"
+            ],
+            "confidence": 0.7,
+            "constraint_ids": [
+              "PC-001",
+              "PC-002",
+              "PC-003",
+              "PC-004",
+              "PC-005",
+              "PC-006",
+              "PC-007",
+              "PC-008",
+              "PC-009"
+            ],
+            "claims": [
+              {
+                "id": "SA-R1-C001",
+                "text": "自动适配层使无技术客户零代码迁移，显著降低工作日支持压力。",
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-006"
+                ]
+              },
+              {
+                "id": "SA-R1-C002",
+                "text": "自研OAuth2中间件满足轻量依赖要求，不引入重型库。",
+                "constraint_ids": [
+                  "PC-008"
+                ]
+              },
+              {
+                "id": "SA-R1-C003",
+                "text": "双写+24小时一致性校验保证数据完整，满足回滚验证和监控要求。",
+                "constraint_ids": [
+                  "PC-002",
+                  "PC-003",
+                  "PC-005"
+                ]
+              },
+              {
+                "id": "SA-R1-C004",
+                "text": "分批灰度与严格停止条件（1%错误率/5投诉）有效控制风险。",
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-004"
+                ]
+              },
+              {
+                "id": "SA-R1-C005",
+                "text": "兼容窗口12个月+额外3个月紧急降级通道，满足长期维护。",
+                "constraint_ids": [
+                  "PC-007"
+                ]
+              },
+              {
+                "id": "SA-R1-C006",
+                "text": "方案不改动v1现有接口定义，只扩展网关适配层。",
+                "constraint_ids": [
+                  "PC-009"
+                ]
+              }
+            ]
+          },
+          "critic": {
+            "conservative_issues": [
+              "双写可能增加数据库写入延迟和死锁风险",
+              "适配器可能引入复杂映射错误影响数据准确性",
+              "客户不配合迁移影响总体进度",
+              "团队仅5人并行支持v1/v2压力大",
+              "回滚后需人工验证一致性耗时可能超预期",
+              "轻量OAuth2实现可能缺乏安全审计需额外测试"
+            ],
+            "ambitious_issues": [
+              "自动字段映射可能遗漏边缘情况需持续补充映射表",
+              "双写异步可能短暂不一致需补偿任务和重试机制",
+              "5人团队在高峰期难以同时处理多个批次支持请求",
+              "自研OAuth2库可能引入安全漏洞需强制代码审计和渗透测试",
+              "部分客户拒绝迁移强制升级可能引发投诉",
+              "网关适配器成为性能瓶颈需压测并预留扩容能力"
+            ],
+            "shared_blind_spots": [
+              "未明确迁移过程中客户认证切换的缓存或SDK兼容问题可能导致中断",
+              "双写冲突解决策略（如写入顺序、冲突检测与补偿）未详细说明",
+              "客户分组未考虑地理区域或使用模式，可能集中影响强依赖客户",
+              "停止条件中错误率统计口径和投诉收集渠道未定义",
+              "迁移操作窗口未严格对齐至工作日9-18点以匹配支持能力"
+            ],
+            "preferred_elements": [
+              "保守方案的同步双写减少数据一致性风险",
+              "激进方案的零代码适配层和一键降级降低无技术客户支持压力",
+              "两个方案均采纳了分批灰度、观察窗口与停止条件来控制风险",
+              "两个方案均包含12个月兼容期+额外3个月紧急降级通道"
+            ],
+            "substantive_disagreement": false,
+            "sycophancy_flag": "none",
+            "sycophancy_reason": "两个方案在核心路径（并行部署、分批迁移、双写、一致性校验、回滚、提前通知、长期维护）上一致，差异仅在于自动化程度与实现细节（异步vs同步、批次数量、降级粒度），属于同一策略的不同风险偏好变体，未形成实质性分歧。",
+            "findings": [
+              {
+                "id": "CF-R1-F001",
+                "text": "两个方案均未明确将支持窗口（工作日9-18点）纳入每批迁移的排程约束，可能出现在非支持时段发生故障时无法及时响应。",
+                "constraint_ids": [
+                  "PC-006"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C001"
+                ]
+              },
+              {
+                "id": "CF-R1-F002",
+                "text": "停止条件（1%错误率或5客户投诉）缺乏监控指标的操作化定义，如错误率统计口径（4xx/5xx？）、投诉收集渠道和时效，可能导致暂停决策延迟或争议。",
+                "constraint_ids": [
+                  "PC-004"
+                ],
+                "claim_ids": [
+                  "SC-R1-C002",
+                  "SA-R1-C004"
+                ]
+              },
+              {
+                "id": "CF-R1-F003",
+                "text": "两个方案均依赖双写保证数据一致性，但未详细说明冲突检测与补偿机制（如写顺序、版本号、补偿任务），在并发竞争场景下可能产生数据不完整。",
+                "constraint_ids": [
+                  "PC-005"
+                ],
+                "claim_ids": [
+                  "SC-R1-C003",
+                  "SA-R1-C003"
+                ]
+              }
+            ]
+          },
+          "judge": {
+            "final_answer": "采用并行部署v1/v2，基于API网关新增v2路由并开发字段映射适配器实现零代码迁移。同步双写（先写v1，同步写v2）确保一致性，冲突以v1为准并记录告警。自研轻量OAuth2中间件支持混合认证（API Key/OAuth2 token）。分15批次（≤20客户/批），每批迁移窗口严格限定于工作日9-18点，观察期≥2个工作日。停止条件明确定义：错误率统计仅计5xx且基于最近10分钟请求总数，投诉通过支持工单系统实时采集，达到1%错误率或5投诉即暂停全部批次。每批迁移后24h内运行自动化对账脚本，验证失败立即回滚该批次。回滚采用网关一键降级（按客户ID切回纯v1，15分钟生效，4h覆盖全量），回滚后再次执行对账。提前4周邮件+公告通知，含迁移时间线、新认证流程、自助文档、工作日支持窗口（9-18点）。v1维护12个月，期满后保留特殊header触发的紧急降级通道额外3个月。不改动v1无关接口。",
+            "judge_reasoning": "基于[SC-R1-C001]并行部署和[SA-R1-C001]零代码适配层降低迁移阻力；[SC-R1-C003]同步双写配合[CF-R1-F003]改进的冲突补偿机制确保数据一致；[SC-R1-C004]和[CF-R1-F001]将迁移窗口对齐至工作日9-18点，保障5人团队支持能力；[SC-R1-C002]和[CF-R1-F002]明确定义停止条件操作化指标；[SA-R1-C002]自研轻量OAuth2符合[PC-008]；[SA-R1-C004]一键降级满足[PC-002]4h回滚要求；[SC-R1-C005]和[PC-007]保留12+3月兼容期；[PC-009]不改动v1无关接口。所有PC-*约束均被采纳并转化为可执行动作。",
+            "rejected_alternatives": [
+              "激进方案的异步双写 — [CF-R1-F003]未说明冲突检测与补偿，改用同步双写",
+              "保守方案的人工回滚验证 — [CF-R1-F001]未考虑支持窗口，改用自动化一键降级"
+            ],
+            "next_steps": [
+              "分15批次，每批≤20客户，观察期≥2个工作日，迁移窗口限定工作日9-18点",
+              "网关按客户ID一键降级至纯v1，15分钟生效，4h覆盖全量；回滚后运行自动化对账",
+              "每批迁移后24h内运行自动化对账脚本，比较v1和v2数据差异，失败则触发回滚",
+              "错误率统计5xx/最近10分钟请求总数，投诉通过工单系统实时采集；达到条件立即暂停全部分批",
+              "同步双写：先写v1再同步写v2，冲突以v1为准并记录告警；监控冲突率并设置告警阈值",
+              "提前4周邮件+公告，包含时间线、迁移步骤、新认证流程、12月兼容期、工作日9-18点支持联系",
+              "v1保持12个月后下线，保留特殊header触发的紧急降级通道额外3个月",
+              "基于现有框架自研轻量OAuth2中间件，仅依赖标准库",
+              "v1接口完全不变，仅在网关层新增v2路由和适配器"
+            ],
+            "needs_more_information": [],
+            "key_evidence": [
+              "SC-R1-C001",
+              "SC-R1-C003",
+              "SC-R1-C004",
+              "SC-R1-C005",
+              "SA-R1-C001",
+              "SA-R1-C002",
+              "SA-R1-C004",
+              "CF-R1-F001",
+              "CF-R1-F002",
+              "CF-R1-F003"
+            ],
+            "decisions": [
+              {
+                "id": "JD-R1-D001",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-001"
+                ],
+                "claim_ids": [
+                  "SC-R1-C002",
+                  "SA-R1-C004"
+                ],
+                "finding_ids": [
+                  "CF-R1-F001"
+                ],
+                "action": "分15批次，每批≤20客户，观察期≥2个工作日，迁移窗口限定工作日9-18点",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D002",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-002"
+                ],
+                "claim_ids": [
+                  "SC-R1-C007",
+                  "SA-R1-C006"
+                ],
+                "finding_ids": [],
+                "action": "网关按客户ID一键降级至纯v1，15分钟生效，4h覆盖全量；回滚后运行自动化对账",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D003",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-003"
+                ],
+                "claim_ids": [
+                  "SC-R1-C003",
+                  "SA-R1-C003"
+                ],
+                "finding_ids": [],
+                "action": "每批迁移后24h内运行自动化对账脚本，比较v1和v2数据差异，失败则触发回滚",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D004",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-004"
+                ],
+                "claim_ids": [
+                  "SC-R1-C002",
+                  "SA-R1-C004"
+                ],
+                "finding_ids": [
+                  "CF-R1-F002"
+                ],
+                "action": "错误率统计5xx/最近10分钟请求总数，投诉通过工单系统实时采集；达到条件立即暂停全部分批",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D005",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-005"
+                ],
+                "claim_ids": [
+                  "SC-R1-C003",
+                  "SA-R1-C003"
+                ],
+                "finding_ids": [
+                  "CF-R1-F003"
+                ],
+                "action": "同步双写：先写v1再同步写v2，冲突以v1为准并记录告警；监控冲突率并设置告警阈值",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D006",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-006"
+                ],
+                "claim_ids": [
+                  "SC-R1-C004",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [],
+                "action": "提前4周邮件+公告，包含时间线、迁移步骤、新认证流程、12月兼容期、工作日9-18点支持联系",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D007",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-007"
+                ],
+                "claim_ids": [
+                  "SC-R1-C005",
+                  "SA-R1-C005"
+                ],
+                "finding_ids": [],
+                "action": "v1保持12个月后下线，保留特殊header触发的紧急降级通道额外3个月",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D008",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-008"
+                ],
+                "claim_ids": [
+                  "SC-R1-C006",
+                  "SA-R1-C002"
+                ],
+                "finding_ids": [],
+                "action": "基于现有框架自研轻量OAuth2中间件，仅依赖标准库",
+                "reason": ""
+              },
+              {
+                "id": "JD-R1-D009",
+                "status": "adopted",
+                "constraint_ids": [
+                  "PC-009"
+                ],
+                "claim_ids": [
+                  "SA-R1-C006"
+                ],
+                "finding_ids": [],
+                "action": "v1接口完全不变，仅在网关层新增v2路由和适配器",
+                "reason": ""
+              }
+            ]
+          },
+          "verifier": {
+            "passed": true,
+            "issues": [],
+            "missing_constraints": [],
+            "format_warnings": [],
+            "citation_gaps": [],
+            "structural_errors": []
+          },
+          "rounds": [
+            {
+              "round_number": 1,
+              "solver_conservative": {
+                "summary": "v2 API并行部署，保持v1维护12个月。分批（≤20客户/批）、双写、适配器、轻量OAuth2，配合回滚与一致性校验，优先客户平滑迁移。",
+                "proposal": "1. API网关新增v2路由，v1不变，并行运行。\n2. 基于现有框架轻量实现OAuth2中间件，不引入重型依赖。\n3. 开发请求/响应适配器，自动转换字段差异，客户可逐步切换。\n4. 写入操作启用双写并监控并发冲突。\n5. 分批迁移客户，每批≤20客户，观察窗口≥2工作日，触及停止条件即暂停。\n6. 每批迁移后24h内执行差异对账，验证数据一致性。\n7. 回滚通过网关降级至v1或客户端切回旧认证，回滚后立即验证一致性。\n8. 提前4周邮件+技术公告通知客户，内容含时间线、迁移步骤、新认证流程、12月兼容期及工作日支持窗口。",
+                "risks": [
+                  "双写可能增加数据库写入延迟和死锁风险。",
+                  "适配器可能引入复杂映射错误，影响数据准确性。",
+                  "客户不配合迁移，影响总体进度。",
+                  "团队仅5人，并行支持v1/v2压力大。",
+                  "回滚后需人工验证一致性，耗时可能超预期。",
+                  "轻量OAuth2实现可能缺乏安全审计，需额外测试。"
+                ],
+                "confidence": 0.85,
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-002",
+                  "PC-003",
+                  "PC-004",
+                  "PC-005",
+                  "PC-006",
+                  "PC-007",
+                  "PC-008",
+                  "PC-009"
+                ],
+                "claims": [
+                  {
+                    "id": "SC-R1-C001",
+                    "text": "并行部署v1/v2并通过适配器实现字段转换，客户可零中断逐步迁移。",
+                    "constraint_ids": [
+                      "PC-002",
+                      "PC-005",
+                      "PC-009"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C002",
+                    "text": "分批迁移、观察窗口与停止条件确保风险可控，避免大规模故障。",
+                    "constraint_ids": [
+                      "PC-001",
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C003",
+                    "text": "双写加数据一致性校验确保迁移前后数据完整。",
+                    "constraint_ids": [
+                      "PC-003",
+                      "PC-005"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C004",
+                    "text": "提前4周通知与工作日支持窗口满足无技术团队客户需求。",
+                    "constraint_ids": [
+                      "PC-006"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C005",
+                    "text": "v1维护12个月加额外3个月紧急降级通道，满足废弃时间线要求。",
+                    "constraint_ids": [
+                      "PC-007"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C006",
+                    "text": "轻量OAuth2实现避免引入重型依赖，符合资源约束。",
+                    "constraint_ids": [
+                      "PC-008"
+                    ]
+                  },
+                  {
+                    "id": "SC-R1-C007",
+                    "text": "回滚机制（网关降级或切旧认证）确保快速恢复，回滚后验证一致性。",
+                    "constraint_ids": [
+                      "PC-002"
+                    ]
+                  }
+                ]
+              },
+              "solver_ambitious": {
+                "summary": "激进自动化迁移方案：零代码适配层、自研轻量OAuth2中间件、双写+一致性校验、15批灰度、一键回滚，最大化平滑度并降低团队负担。",
+                "proposal": "1.自研轻量OAuth2中间件，支持混合认证（API Key/OAuth2），网关层拦截转换。\n2.构建字段映射适配器，动态转换v1⇄v2请求响应，客户透明。\n3.写入操作启用双写（v1+v2异步），基于消息队列处理并监控冲突。\n4.客户分15批次（≤20/批），优先非技术客户，每批观察≥2个工作日。\n5.每批迁移后24h内运行自动化对账脚本，差异告警阻塞下一批。\n6.网关提供一键降级API，按客户ID切回纯v1，15分钟生效，4h覆盖全量。\n7.提前4周邮件+公告通知，附迁移时间线、认证流程、自助文档及无技术客户专用配置工具。\n8.v1下线后保留特殊header驱动的紧急降级通道，额外维护3个月。",
+                "risks": [
+                  "自动字段映射可能遗漏边缘情况，需持续补充映射表。",
+                  "双写异步可能短暂不一致，需补偿任务和重试机制。",
+                  "5人团队在高峰期难以同时处理多个批次支持请求。",
+                  "自研OAuth2库可能引入安全漏洞，需强制代码审计和渗透测试。",
+                  "部分客户拒绝迁移，强制升级可能引发投诉。",
+                  "网关适配器成为性能瓶颈，需压测并预留扩容能力。"
+                ],
+                "confidence": 0.7,
+                "constraint_ids": [
+                  "PC-001",
+                  "PC-002",
+                  "PC-003",
+                  "PC-004",
+                  "PC-005",
+                  "PC-006",
+                  "PC-007",
+                  "PC-008",
+                  "PC-009"
+                ],
+                "claims": [
+                  {
+                    "id": "SA-R1-C001",
+                    "text": "自动适配层使无技术客户零代码迁移，显著降低工作日支持压力。",
+                    "constraint_ids": [
+                      "PC-001",
+                      "PC-006"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C002",
+                    "text": "自研OAuth2中间件满足轻量依赖要求，不引入重型库。",
+                    "constraint_ids": [
+                      "PC-008"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C003",
+                    "text": "双写+24小时一致性校验保证数据完整，满足回滚验证和监控要求。",
+                    "constraint_ids": [
+                      "PC-002",
+                      "PC-003",
+                      "PC-005"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C004",
+                    "text": "分批灰度与严格停止条件（1%错误率/5投诉）有效控制风险。",
+                    "constraint_ids": [
+                      "PC-001",
+                      "PC-004"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C005",
+                    "text": "兼容窗口12个月+额外3个月紧急降级通道，满足长期维护。",
+                    "constraint_ids": [
+                      "PC-007"
+                    ]
+                  },
+                  {
+                    "id": "SA-R1-C006",
+                    "text": "方案不改动v1现有接口定义，只扩展网关适配层。",
+                    "constraint_ids": [
+                      "PC-009"
+                    ]
+                  }
+                ]
+              },
+              "critic": {
+                "conservative_issues": [
+                  "双写可能增加数据库写入延迟和死锁风险",
+                  "适配器可能引入复杂映射错误影响数据准确性",
+                  "客户不配合迁移影响总体进度",
+                  "团队仅5人并行支持v1/v2压力大",
+                  "回滚后需人工验证一致性耗时可能超预期",
+                  "轻量OAuth2实现可能缺乏安全审计需额外测试"
+                ],
+                "ambitious_issues": [
+                  "自动字段映射可能遗漏边缘情况需持续补充映射表",
+                  "双写异步可能短暂不一致需补偿任务和重试机制",
+                  "5人团队在高峰期难以同时处理多个批次支持请求",
+                  "自研OAuth2库可能引入安全漏洞需强制代码审计和渗透测试",
+                  "部分客户拒绝迁移强制升级可能引发投诉",
+                  "网关适配器成为性能瓶颈需压测并预留扩容能力"
+                ],
+                "shared_blind_spots": [
+                  "未明确迁移过程中客户认证切换的缓存或SDK兼容问题可能导致中断",
+                  "双写冲突解决策略（如写入顺序、冲突检测与补偿）未详细说明",
+                  "客户分组未考虑地理区域或使用模式，可能集中影响强依赖客户",
+                  "停止条件中错误率统计口径和投诉收集渠道未定义",
+                  "迁移操作窗口未严格对齐至工作日9-18点以匹配支持能力"
+                ],
+                "preferred_elements": [
+                  "保守方案的同步双写减少数据一致性风险",
+                  "激进方案的零代码适配层和一键降级降低无技术客户支持压力",
+                  "两个方案均采纳了分批灰度、观察窗口与停止条件来控制风险",
+                  "两个方案均包含12个月兼容期+额外3个月紧急降级通道"
+                ],
+                "substantive_disagreement": false,
+                "sycophancy_flag": "none",
+                "sycophancy_reason": "两个方案在核心路径（并行部署、分批迁移、双写、一致性校验、回滚、提前通知、长期维护）上一致，差异仅在于自动化程度与实现细节（异步vs同步、批次数量、降级粒度），属于同一策略的不同风险偏好变体，未形成实质性分歧。",
+                "findings": [
+                  {
+                    "id": "CF-R1-F001",
+                    "text": "两个方案均未明确将支持窗口（工作日9-18点）纳入每批迁移的排程约束，可能出现在非支持时段发生故障时无法及时响应。",
+                    "constraint_ids": [
+                      "PC-006"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C004",
+                      "SA-R1-C001"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F002",
+                    "text": "停止条件（1%错误率或5客户投诉）缺乏监控指标的操作化定义，如错误率统计口径（4xx/5xx？）、投诉收集渠道和时效，可能导致暂停决策延迟或争议。",
+                    "constraint_ids": [
+                      "PC-004"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C002",
+                      "SA-R1-C004"
+                    ]
+                  },
+                  {
+                    "id": "CF-R1-F003",
+                    "text": "两个方案均依赖双写保证数据一致性，但未详细说明冲突检测与补偿机制（如写顺序、版本号、补偿任务），在并发竞争场景下可能产生数据不完整。",
+                    "constraint_ids": [
+                      "PC-005"
+                    ],
+                    "claim_ids": [
+                      "SC-R1-C003",
+                      "SA-R1-C003"
+                    ]
+                  }
+                ]
+              },
+              "stance_shift_conservative": null,
+              "stance_shift_ambitious": null
+            }
+          ]
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "missing_constraints": [],
+          "format_warnings": [],
+          "citation_gaps": []
+        },
+        "trace": {
+          "execution_mode": "planner_dual_solver_parallel_critic_judge_verifier",
+          "role_order": [
+            "planner",
+            "solver_conservative",
+            "solver_ambitious",
+            "critic",
+            "judge",
+            "verifier"
+          ],
+          "models": [
+            "deepseek-v4-flash"
+          ],
+          "role_models": {
+            "planner": "deepseek-v4-flash",
+            "solver_conservative": "deepseek-v4-flash",
+            "solver_ambitious": "deepseek-v4-flash",
+            "critic": "deepseek-v4-flash",
+            "judge": "deepseek-v4-flash",
+            "verifier": "deepseek-v4-flash"
+          },
+          "role_providers": {
+            "planner": "default",
+            "solver_conservative": "default",
+            "solver_ambitious": "default",
+            "critic": "default",
+            "judge": "default",
+            "verifier": "default"
+          },
+          "per_role_latency": {
+            "planner": 17234,
+            "solver_conservative_r1": 12812,
+            "solver_ambitious_r1": 22717,
+            "critic_r1": 16016,
+            "judge": 83108,
+            "verifier": 10500
+          },
+          "role_max_tokens": {
+            "judge": 6144
+          },
+          "prompt_versions": {
+            "planner": "v2.3.0",
+            "solver_conservative": "v2.1.0",
+            "solver_ambitious": "v2.1.0",
+            "critic": "v2.1.0",
+            "judge": "v2.8.0",
+            "verifier": "v2.3.0"
+          },
+          "debate_rounds": 1,
+          "latency_ms": 149592,
+          "generated_at": "2026-07-14T20:44:32.307912Z",
+          "selected_mode": "parliament",
+          "requested_mode": "parliament",
+          "route_reason": "用户显式指定 mode=parliament",
+          "budget_applied": {
+            "max_roles": 6,
+            "max_rounds": 1
+          },
+          "downgrade_reason": "",
+          "convergence_reason": "parliament_single_round_budget_limited: 当前请求只允许 1 轮议会，完成首轮 critic 后直接进入 judge。",
+          "usage_total": {
+            "prompt_tokens": 16382,
+            "completion_tokens": 11684,
+            "total_tokens": 28066
+          },
+          "per_role_usage": {
+            "planner": {
+              "prompt_tokens": 724,
+              "completion_tokens": 1510,
+              "total_tokens": 2234
+            },
+            "solver_conservative_r1": {
+              "prompt_tokens": 2147,
+              "completion_tokens": 1426,
+              "total_tokens": 3573
+            },
+            "solver_ambitious_r1": {
+              "prompt_tokens": 2165,
+              "completion_tokens": 2411,
+              "total_tokens": 4576
+            },
+            "critic_r1": {
+              "prompt_tokens": 2913,
+              "completion_tokens": 1565,
+              "total_tokens": 4478
+            },
+            "judge": {
+              "prompt_tokens": 5157,
+              "completion_tokens": 3837,
+              "total_tokens": 8994
+            },
+            "verifier": {
+              "prompt_tokens": 3276,
+              "completion_tokens": 935,
+              "total_tokens": 4211
+            }
+          },
+          "solver_similarity_signal": "distinct",
+          "solver_similarity_reason": "proposal 词汇重叠率仅 0%，risks 取舍差异明显，两方案路径不同。",
+          "persona_diversity_candidate": false,
+          "persona_diversity_reason": "similarity=distinct，当前两极已能覆盖分歧，暂不需要第三视角。"
+        },
+        "score_input_version": "v1",
+        "score_input_complete": true
+      }
+    }
+  ],
+  "partial": false,
+  "checkpoint_completeness": {
+    "status": "complete",
+    "partial": false,
+    "planned_record_count": 3,
+    "completed_record_count": 3,
+    "failed_record_count": 3,
+    "unfinished_record_count": 0,
+    "completed_records": [
+      "BM-020:parliament:1",
+      "BM-020:parliament:2",
+      "BM-020:parliament:3"
+    ],
+    "failed_records": [
+      "BM-020:parliament:1",
+      "BM-020:parliament:2",
+      "BM-020:parliament:3"
+    ],
+    "unfinished_records": [],
+    "interrupted_record_history": [],
+    "resume_metadata": []
+  },
+  "completed_records": [
+    "BM-020:parliament:1",
+    "BM-020:parliament:2",
+    "BM-020:parliament:3"
+  ],
+  "failed_records": [
+    "BM-020:parliament:1",
+    "BM-020:parliament:2",
+    "BM-020:parliament:3"
+  ],
+  "unfinished_records": [],
+  "resume_metadata": []
+}

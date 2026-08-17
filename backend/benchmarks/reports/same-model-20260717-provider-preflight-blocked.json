@@ -1,0 +1,85 @@
+{
+  "schema_version": "same-model-provider-preflight-blocked-v1",
+  "report_status": "blocked",
+  "human_evaluation": "pending",
+  "experiment_goal": "Compare direct, fast, standard, and risk on the same model, corpus, context, and repetitions.",
+  "preflight": {
+    "status": "blocked",
+    "case_id": "BM-001",
+    "modes_requested": [
+      "direct",
+      "fast",
+      "standard",
+      "risk"
+    ],
+    "modes_executed": [
+      "direct"
+    ],
+    "modes_not_executed": [
+      "fast",
+      "standard",
+      "risk"
+    ],
+    "failure_stage": "direct",
+    "failure_role": "direct",
+    "error_classification": "http_401",
+    "status_code": 401,
+    "latency_ms": 389,
+    "first_byte_latency_ms": 389,
+    "total_latency_ms": 389,
+    "provider": "www.right.codes",
+    "provider_base_url_path": "/codex/v1",
+    "model": "gpt-5.4-mini",
+    "temperature": 0.2,
+    "timeout_seconds": 60,
+    "retry_policy": {
+      "network_timeout": 1,
+      "http_429": 1,
+      "json_parse": 1,
+      "non_retryable_http": 0
+    },
+    "concurrency": 1,
+    "token_usage": null,
+    "estimated_cost": null,
+    "retry_count": 0,
+    "provider_transient_failure_suspected": false,
+    "api_key_configured": true,
+    "api_key_logged": false,
+    "product_history_written": false
+  },
+  "formal_run": {
+    "run_id": "360d2665b8d34770a43836ea40d38853",
+    "config_hash": "730ce9ed2814bbefa434e32c2ee6fe7e21e42b1ea3f559a566d98bba8f31adf2",
+    "planned_records": 360,
+    "completed_records": 82,
+    "unexecuted_records": 278,
+    "status_counts": {
+      "success": 55,
+      "needs_review": 19,
+      "failed": 8,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "previous_partial_run_not_reused": true,
+    "checkpoint_active_record": false,
+    "checkpoint_interrupted_records": 0,
+    "checkpoint_audit_gap": [
+      "timeout_seconds",
+      "retry_policy",
+      "concurrency"
+    ]
+  },
+  "resume_decision": {
+    "safe_to_resume_now": false,
+    "future_resume_allowed": true,
+    "reason": "Provider preflight returned HTTP 401. Correct the provider credential or authorization configuration, then repeat the same four-mode serial preflight before resuming the original checkpoint. Do not change provider, model, timeout, retry policy, concurrency, prompts, scorer, or corpus for that resume.",
+    "formal_run_must_remain_blocked": true
+  },
+  "security": {
+    "dotenv_modified": false,
+    "authorization_header_persisted": false,
+    "api_key_persisted": false,
+    "full_request_url_persisted": false,
+    "sensitive_scan_required": true
+  }
+}

@@ -1,0 +1,53 @@
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.venv/
+.env
+.env.*
+!.env.example
+coverage/
+backend/.venv/
+frontend/.venv/
+backend/.python-version
+backend/data/
+.pytest-*/
+.pytest_cache/
+.playwright-mcp/
+.playwright-cli/
+.claude/
+
+# Electron build output
+dist-electron/
+dist-electron-portable*/
+
+# TypeScript build cache
+frontend/tsconfig.tsbuildinfo
+frontend/tsconfig.node.tsbuildinfo
+
+# Runtime logs
+backend-live.log
+backend-live.err
+backend-test.log
+backend-test-err.log
+frontend-live.log
+frontend-live.err
+frontend-dev.log
+frontend-dev2.log
+backend/benchmark_output*.log
+
+# Local audit artifacts
+/ui-*.png
+/ui-*.jpg
+/ui-*.jpeg
+/backend/benchmark_output/
+/backend/auto_routing_dump.txt
+
+# Build cache
+.electron-builder-cache/
+*.exe
+!electron/*.cjs
+# keep scripts but not exes in cache

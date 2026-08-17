@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "models": {
+    "gpt-5.4-mini": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.8,
+      "effective_date": "2026-07-17",
+      "source": "User-provided Right Codes pricing for https://www.right.codes/codex/v1 on 2026-07-17; reported input $0.30/M, output $1.80/M, cache-hit $0/M, cache-write $0.03/M. Runner cost uses input/output rates."
+    }
+  }
+}

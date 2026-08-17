@@ -1,0 +1,31 @@
+{
+  "qa_checklist": "## SQLite 数据库初始化与 prd_records 表创建 - 测试验收清单\n\n### 核心验证路径\n1. 应用启动时，backend/database.py 中的 init_db() 被调用，无异常抛出。\n2. 数据库文件（默认应为 prd_records.db）在项目根目录或指定路径下被创建。\n3. prd_records 表存在，且包含预期字段（如 id, title, content, created_at 等，需确认具体字段定义）。\n4. 可通过 SQLite 命令行或 DB Browser 连接数据库，执行 `.tables` 看到 prd_records 表。\n5. 向 prd_records 表插入一条测试记录，查询返回正确数据。\n\n### 关键边界条件\n1. 数据库文件已存在时，init_db() 不会重复创建表或报错（幂等性）。\n2. 数据库文件被删除后，重启应用应重新创建数据库和表。\n3. 数据库文件路径不可写（如权限问题）时，init_db() 应抛出明确错误信息，应用启动失败但日志清晰。\n4. 表字段类型与长度限制：插入超长文本或非法数据时，应返回数据库错误（如字段长度超限）。\n\n### 回归检查点\n1. 应用其他功能（如已有 API 接口）不受数据库初始化影响。\n2. 应用启动日志中应包含数据库初始化成功或失败的信息。\n3. 数据库连接未正确关闭时，不应导致资源泄漏（检查连接管理）。\n\n### 可执行的手动验收步骤\n1. 启动应用，观察控制台输出，确认无数据库相关异常。\n2. 检查项目根目录下是否生成了 prd_records.db 文件。\n3. 使用 SQLite 命令行工具：`sqlite3 prd_records.db`，执行 `.tables`，确认输出包含 `prd_records`。\n4. 执行 `PRAGMA table_info(prd_records);`，确认字段定义符合预期。\n5. 插入测试数据：`INSERT INTO prd_records (title, content) VALUES ('测试标题', '测试内容');`，然后 `SELECT * FROM prd_records;`，确认返回一行数据。\n6. 删除 prd_records.db 文件，重启应用，重复步骤 2-5，确认数据库重新创建。\n7. 修改数据库文件权限为只读（如 `chmod 444 prd_records.db`），重启应用，确认应用启动失败并输出明确错误信息。\n8. 恢复权限后重启应用，确认功能恢复正常。",
+  "manual_steps": [
+    "启动应用，观察控制台输出，确认无数据库相关异常。",
+    "检查项目根目录下是否生成了 prd_records.db 文件。",
+    "使用 SQLite 命令行工具：`sqlite3 prd_records.db`，执行 `.tables`，确认输出包含 `prd_records`。",
+    "执行 `PRAGMA table_info(prd_records);`，确认字段定义符合预期。",
+    "插入测试数据：`INSERT INTO prd_records (title, content) VALUES ('测试标题', '测试内容');`，然后 `SELECT * FROM prd_records;`，确认返回一行数据。",
+    "删除 prd_records.db 文件，重启应用，重复步骤 2-5，确认数据库重新创建。",
+    "修改数据库文件权限为只读（如 `chmod 444 prd_records.db`），重启应用，确认应用启动失败并输出明确错误信息。",
+    "恢复权限后重启应用，确认功能恢复正常。"
+  ],
+  "core_paths": [
+    "应用启动时 init_db() 被调用且无异常",
+    "数据库文件 prd_records.db 被创建",
+    "prd_records 表存在且字段正确",
+    "插入和查询数据正常"
+  ],
+  "edge_cases": [
+    "数据库文件已存在时 init_db() 幂等",
+    "数据库文件被删除后重启重新创建",
+    "数据库文件不可写时启动失败并报错",
+    "插入超长数据时数据库错误"
+  ],
+  "regression_checks": [
+    "应用其他功能不受影响",
+    "启动日志包含数据库初始化信息",
+    "数据库连接无泄漏"
+  ],
+  "next_action": "建议先按清单完成手动验收"
+}

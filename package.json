@@ -1,0 +1,54 @@
+{
+  "name": "product-parliament",
+  "version": "1.0.0",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "postinstall": "node electron/postinstall.cjs",
+    "verify:local": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\verify-local.ps1",
+    "desktop:setup": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\setup-desktop.ps1",
+    "verify:desktop-setup": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\verify-setup-desktop.ps1",
+    "prompt:preview": "backend\\.venv\\Scripts\\python.exe scripts\\prompt_preview.py",
+    "electron:dev": "set ELECTRON_DEV=1&& electron .",
+    "backend:bundle": "backend\\.venv\\Scripts\\python.exe -m PyInstaller backend\\backend.spec --distpath backend\\dist --workpath backend\\build --noconfirm",
+    "verify:backend-bundle": "node electron/verify-backend-bundle.cjs",
+    "verify:log-rotation": "node electron/verify-log-rotation.cjs",
+    "electron:build": "npm --prefix frontend run build",
+    "electron:pack": "if not exist \"%CD%\\.electron-builder-cache\" mkdir \"%CD%\\.electron-builder-cache\" && set \"ELECTRON_BUILDER_CACHE=%CD%\\.electron-builder-cache\" && npm run backend:bundle && npm run electron:build && electron-builder --dir",
+    "electron:dist": "npm run backend:bundle && node electron/portable-dist.cjs",
+    "verify:desktop": "npm run electron:build && node electron/verify-desktop.cjs",
+    "verify:packaged": "node electron/verify-packaged.cjs"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.productparliament.desktop",
+    "productName": "Product Parliament",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/backend_server",
+        "to": "backend_bundle/backend_server",
+        "filter": ["**/*"]
+      }
+    ],
+    "asarUnpack": [],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "portable"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Desktop packaging build dependencies.
+# Install before running `npm run backend:bundle` / `electron:dist`:
+#   backend\.venv\Scripts\python.exe -m pip install -r backend\requirements-build.txt
+-r requirements.txt
+pyinstaller==6.11.1

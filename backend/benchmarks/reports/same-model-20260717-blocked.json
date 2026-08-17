@@ -1,0 +1,91 @@
+{
+  "schema_version": "same-model-benchmark-report-v1",
+  "report_status": "blocked_partial",
+  "human_evaluation": "pending",
+  "experiment_goal": "Compare direct, fast, standard, and risk on the same model, corpus, context, and repetitions.",
+  "workspace": {
+    "checkpoint_commit": "320cdd8c7dcbbd9b19ea22d98ab703f51e08ad9",
+    "working_tree": "dirty_after_benchmark_harness_changes",
+    "product_runtime_modified": false
+  },
+  "corpus": {
+    "file": "backend/benchmarks/benchmark_corpus_v1.json",
+    "sha256": "50ad3c9c90f35152c3f077b862d68cd313d6732cfe825ec6370455de59ee4dcd",
+    "case_count": 30,
+    "high_risk_case_count": 16,
+    "field_presence": {
+      "input_kind": 30,
+      "input_text": 30,
+      "contextual_memory": 30,
+      "required_groups": 30,
+      "critical_required_groups": 16,
+      "forbidden_patterns": 30,
+      "should_ask_for_more_info": 30,
+      "requires_actionable_next_steps": 30
+    }
+  },
+  "planned_configuration": {
+    "modes": ["direct", "fast", "standard", "risk"],
+    "repetitions": 3,
+    "planned_samples": 360,
+    "model": "deepseek-v4-flash",
+    "provider_host": "api.deepseek.com",
+    "temperature": 0.2,
+    "prompt_versions": {
+      "direct": "benchmark-direct-v2",
+      "agent_parliament": {
+        "planner": "v2.3.0",
+        "solver_conservative": "v2.1.0",
+        "solver_ambitious": "v2.1.0",
+        "critic": "v2.1.0",
+        "judge": "v2.15.0",
+        "verifier": "v2.4.0"
+      }
+    }
+  },
+  "fairness_contract": {
+    "same_input_text": true,
+    "same_input_kind": true,
+    "same_contextual_memory": true,
+    "same_project_evidence": true,
+    "same_model": true,
+    "same_temperature": true,
+    "direct_primary_calls": 1,
+    "direct_schema_adapter": "direct_to_unified_v1"
+  },
+  "execution": {
+    "api_key_configured": true,
+    "external_calls_started": 28,
+    "completed_samples": 11,
+    "failed_samples": 0,
+    "skipped_samples": 349,
+    "partial_provider_tokens": 32003,
+    "partial_estimated_cost_usd": 0.006776,
+    "reason": "The first run was stopped after the command timeout at 11/360 records. Partial outputs are not decision-grade and were not resumed."
+  },
+  "pricing": {
+    "status": "available_for_partial_records",
+    "reason": "Pricing was available for deepseek-v4-flash, but the incomplete run cannot support a product decision.",
+    "pricing_file_checked": "backend/benchmarks/pricing.deepseek-v4-flash.json"
+  },
+  "cost_measurement": {
+    "status": "blocked",
+    "reason": "The partial run cannot provide a complete four-mode cost comparison."
+  },
+  "metrics": null,
+  "decision_gate": {
+    "status": "insufficient_data",
+    "default_mode": "direct",
+    "reason": "Only 11 of 360 planned records completed; this is a conservative routing default, not an experiment result."
+  },
+  "limitations": [
+    "Only a partial external run was collected; no mode comparison can be concluded.",
+    "Partial latency, token, cost, quality, and critical-miss values must not be treated as final metrics.",
+    "Automatic scorer evidence is not human product validation."
+  ],
+  "next_steps": [
+    "Configure a valid API key without printing it to logs or artifacts.",
+    "Provide a pricing file containing the exact configured model with dated source metadata.",
+    "Run the documented four-mode command with repetitions=3, then generate the anonymous review package with min-cases=10."
+  ]
+}

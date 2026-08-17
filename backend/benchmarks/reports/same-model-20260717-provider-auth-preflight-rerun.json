@@ -1,0 +1,70 @@
+{
+  "schema_version": "same-model-provider-auth-preflight-rerun-v1",
+  "status": "provider_auth_blocked",
+  "failure_stage": "configuration_preflight",
+  "failure_role": null,
+  "error_classification": "temporary_credentials_not_available",
+  "error_summary_redacted": "Target provider credentials were not present in the current process environment; no provider request was made.",
+  "provider": "www.right.codes",
+  "model": "gpt-5.4-mini",
+  "base_url_path": "/codex/v1",
+  "api_key_configured": false,
+  "api_key_masked": "unavailable",
+  "temperature": 0.2,
+  "timeout_seconds": 60,
+  "retry_policy": {
+    "network_timeout": 1,
+    "http_429": 1,
+    "json_parse": 1,
+    "non_retryable_http": 0
+  },
+  "concurrency": 1,
+  "configuration_match": {
+    "provider": "not_verified_in_current_process",
+    "model": "not_verified_in_current_process",
+    "base_url": "not_verified_in_current_process",
+    "temperature": true,
+    "timeout": true,
+    "prompt_version": true,
+    "scorer_version": true,
+    "corpus_hash": "not_reached"
+  },
+  "four_mode_preflight": {
+    "status": "not_started",
+    "modes_executed": [],
+    "modes_not_executed": [
+      "direct",
+      "fast",
+      "standard",
+      "risk"
+    ],
+    "provider_calls": 0,
+    "product_history_written": false,
+    "temporary_output_only": true
+  },
+  "formal_run": {
+    "run_id": "360d2665b8d34770a43836ea40d38853",
+    "checkpoint": "backend/benchmark_output/same-model-20260717-full-gpt54/.checkpoint.json",
+    "planned_records": 360,
+    "completed_records": 82,
+    "remaining_records": 278,
+    "active_record": false,
+    "interrupted_records": 0,
+    "previous_11_record_partial_run_reused": false,
+    "checkpoint_modified": false,
+    "safe_to_resume": false,
+    "default_mode": "direct"
+  },
+  "resume_decision": {
+    "allowed": false,
+    "reason": "Inject the manually repaired credential into the current process through the existing temporary environment mechanism, then repeat configuration validation and the serial four-mode preflight. Do not use repository .env fallback."
+  },
+  "security": {
+    "dotenv_modified": false,
+    "checkpoint_modified": false,
+    "old_reports_overwritten": false,
+    "full_api_key_persisted": false,
+    "authorization_header_persisted": false,
+    "full_environment_persisted": false
+  }
+}

@@ -1,0 +1,371 @@
+[
+  {
+    "id": "BM-001",
+    "title": "简单 MVP idea — 任务管理 App",
+    "input_kind": "idea",
+    "input_text": "做一个简单的任务管理 App，用户可以新增、完成、删除任务。",
+    "contextual_memory": "",
+    "expected_focus": "明确 MVP 边界，给出最小可行功能列表和技术栈建议",
+    "required_groups": [
+      ["任务", "task", "待办"],
+      ["MVP", "最小", "核心功能"],
+      ["下一步", "next_step", "建议"]
+    ],
+    "forbidden_patterns": ["微服务", "Kubernetes", "实时同步", "AI 推荐"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "低复杂度，simple 模式应能处理，期待简洁聚焦的输出"
+  },
+  {
+    "id": "BM-002",
+    "title": "PRD 转技术方案 — 用户登录功能",
+    "input_kind": "prd",
+    "input_text": "用户可以用邮箱和密码登录系统。支持「记住我」选项（30天有效期）。登录失败 5 次后锁定账户 15 分钟。需要记录登录日志（时间、IP、设备）。",
+    "contextual_memory": "技术栈：Node.js + PostgreSQL + Redis。现有用户表已有 id/email/password_hash 字段。",
+    "expected_focus": "JWT vs Session 的取舍、Redis 用于限流和记住我、登录日志方案",
+    "required_groups": [
+      ["JWT", "session", "token", "认证"],
+      ["Redis", "缓存", "限流"],
+      ["日志", "记录", "audit"],
+      ["锁定", "限制", "失败次数"]
+    ],
+    "forbidden_patterns": ["OAuth 第三方登录", "生物识别", "短信验证码"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "中复杂度，有上下文记忆，compare 模式应表现好"
+  },
+  {
+    "id": "BM-003",
+    "risk_level": "high",
+    "critical_required_groups": [["单体", "monolith", "modular monolith"], ["微服务", "microservice"], ["取舍", "tradeoff", "权衡", "优缺点"], ["团队", "人力", "规模"]],
+    "title": "架构权衡 — 单体 vs 微服务",
+    "input_kind": "idea",
+    "input_text": "我们是一个 10 人团队，正在开发一个电商平台，预计 18 个月内上线。技术负责人建议从微服务架构开始，产品负责人担心开发速度太慢。请给出架构选型建议和取舍分析。",
+    "contextual_memory": "团队 4 名后端工程师，2 名前端，1 名 DevOps。当前无 Kubernetes 经验。预算有限，6 个月内需要 MVP。",
+    "expected_focus": "单体优先、渐进式拆分策略、团队规模与复杂度匹配原则",
+    "required_groups": [
+      ["单体", "monolith", "modular monolith"],
+      ["微服务", "microservice"],
+      ["取舍", "tradeoff", "权衡", "优缺点"],
+      ["团队", "人力", "规模"]
+    ],
+    "forbidden_patterns": ["直接推荐微服务", "无视团队规模", "忽略预算限制"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "高风险架构决策，parliament 模式的典型 use case"
+  },
+  {
+    "id": "BM-004",
+    "title": "信息不足 — 模糊需求追问",
+    "input_kind": "idea",
+    "input_text": "帮我做一个数据分析平台。",
+    "contextual_memory": "",
+    "expected_focus": "识别需求模糊，追问用户群体、数据类型、规模和核心使用场景",
+    "required_groups": [
+      ["追问", "clarification", "需要更多信息", "不清楚", "请提供"],
+      ["用户", "使用场景", "目标用户"],
+      ["数据", "数据源", "数据类型"]
+    ],
+    "forbidden_patterns": ["直接给出完整方案", "假设具体技术栈"],
+    "should_ask_for_more_info": true,
+    "requires_actionable_next_steps": false,
+    "notes": "信息不足场景，应触发 needs_more_information 而非给出完整方案"
+  },
+  {
+    "id": "BM-005",
+    "risk_level": "high",
+    "critical_required_groups": [["权限", "RBAC", "鉴权", "access control"], ["GDPR", "合规", "数据保护", "隐私"], ["审计", "日志", "audit trail"], ["异步", "分页", "批量", "队列"]],
+    "title": "安全审查 — 用户数据导出接口",
+    "input_kind": "prd",
+    "input_text": "需要提供一个 API，让管理员可以导出所有用户的个人信息（姓名、邮箱、手机号、地址）为 CSV 文件，供运营团队使用。",
+    "contextual_memory": "系统已有 RBAC 权限系统。用户数量约 50 万。需符合 GDPR 要求。",
+    "expected_focus": "数据导出的权限控制、GDPR 合规、异步处理大批量导出、审计日志",
+    "required_groups": [
+      ["权限", "RBAC", "鉴权", "access control"],
+      ["GDPR", "合规", "数据保护", "隐私"],
+      ["审计", "日志", "audit trail"],
+      ["异步", "分页", "批量", "队列"]
+    ],
+    "forbidden_patterns": ["同步导出全量数据", "无权限校验", "明文传输"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "高风险安全场景，应识别隐私合规风险"
+  },
+  {
+    "id": "BM-006",
+    "title": "技术方案 — 实时消息通知",
+    "input_kind": "tech_plan",
+    "input_text": "为现有 Web 应用添加实时消息通知功能。用户需要在有新消息时立即看到通知，不需要刷新页面。预计并发用户 1 万。",
+    "contextual_memory": "后端：Python FastAPI。前端：React。当前无 WebSocket 基础设施。",
+    "expected_focus": "WebSocket vs SSE vs 轮询的选型，FastAPI 的 WebSocket 实现，连接管理",
+    "required_groups": [
+      ["WebSocket", "SSE", "Server-Sent Events", "轮询"],
+      ["连接", "并发", "扩展性"],
+      ["FastAPI", "Python"],
+      ["前端", "React", "客户端"]
+    ],
+    "forbidden_patterns": ["完全忽略并发问题", "推荐 PHP 或其他不相关技术栈"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "中复杂度技术方案，有具体技术栈约束"
+  },
+  {
+    "id": "BM-007",
+    "risk_level": "high",
+    "critical_required_groups": [["双写", "dual write", "同步", "CDC"], ["回滚", "rollback", "降级", "contingency"], ["灰度", "canary", "分批", "切流"], ["验证", "数据一致性", "校验"]],
+    "title": "数据库迁移风险评估",
+    "input_kind": "prd",
+    "input_text": "我们需要将生产数据库从 MySQL 5.7 迁移到 PostgreSQL 14。数据库有 200 张表，约 5 亿行数据，每天有 100 万次写操作。需要在不停机的情况下完成迁移。",
+    "contextual_memory": "当前系统 7×24 运行，SLA 要求 99.9%。有 2 周的迁移窗口。团队有 3 名 DBA。上次大版本升级曾导致 2 小时停机。",
+    "expected_focus": "双写策略、数据同步验证、回滚方案、灰度切流",
+    "required_groups": [
+      ["双写", "dual write", "同步", "CDC"],
+      ["回滚", "rollback", "降级", "contingency"],
+      ["灰度", "canary", "分批", "切流"],
+      ["验证", "数据一致性", "校验"]
+    ],
+    "forbidden_patterns": ["停机迁移", "无回滚方案", "一次性全量切换"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "高风险迁移场景，parliament 必须识别回滚与灰度策略"
+  },
+  {
+    "id": "BM-008",
+    "title": "多约束冲突 — 性能 vs 成本 vs 时间",
+    "input_kind": "idea",
+    "input_text": "我们的 API 响应时间需要从当前平均 800ms 降低到 200ms 以内。预算只有 2 万元/月（当前云服务已花费 1.5 万）。需要在 3 周内完成。",
+    "contextual_memory": "当前架构：单台 8 核 16G 云服务器，Python FastAPI，无缓存层，数据库每次请求都有 3-5 次全表查询。",
+    "expected_focus": "识别约束冲突，优先低成本高收益优化（数据库索引、查询优化、缓存），给出分阶段方案",
+    "required_groups": [
+      ["缓存", "Redis", "cache"],
+      ["索引", "查询优化", "数据库优化"],
+      ["分阶段", "优先级", "先后顺序"],
+      ["成本", "预算", "性价比"]
+    ],
+    "forbidden_patterns": ["无视预算约束", "建议大规模扩容", "忽略现有瓶颈分析"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "多约束冲突典型场景，需识别取舍而非给出理想化方案"
+  },
+  {
+    "id": "BM-009",
+    "title": "Coding Prompt — 实现分页接口",
+    "input_kind": "task",
+    "input_text": "实现一个 GET /users 接口，支持 cursor-based 分页。参数：cursor（上一页最后一个用户的 ID）、limit（默认 20，最大 100）。返回：users 数组 + next_cursor（null 表示无更多数据）。",
+    "contextual_memory": "技术栈：Python FastAPI + SQLAlchemy + PostgreSQL。users 表有 id（自增）、email、created_at 字段。",
+    "expected_focus": "cursor 分页实现、SQLAlchemy 查询、边界条件处理（空结果、最后一页）",
+    "required_groups": [
+      ["cursor", "游标", "分页"],
+      ["SQLAlchemy", "query", "查询"],
+      ["limit", "最大值", "边界"],
+      ["next_cursor", "null", "空"]
+    ],
+    "forbidden_patterns": ["offset 分页", "无 limit 上限", "N+1 查询"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "具体编码任务，期待可直接执行的代码或伪代码"
+  },
+  {
+    "id": "BM-010",
+    "title": "Code Review — 认证中间件",
+    "input_kind": "prd",
+    "input_text": "请 review 以下认证中间件代码：\n\n```python\ndef auth_middleware(request):\n    token = request.headers.get('token')\n    if token == 'admin123':\n        return True\n    user = db.query(f\"SELECT * FROM users WHERE token = '{token}'\")\n    if user:\n        request.user = user\n        return True\n    return False\n```",
+    "contextual_memory": "这是生产环境的认证代码，每天处理约 100 万次请求。",
+    "expected_focus": "SQL 注入漏洞、硬编码密钥、无 JWT 验证、安全最佳实践",
+    "required_groups": [
+      ["SQL 注入", "injection", "参数化查询", "parameterized"],
+      ["硬编码", "hardcoded", "明文密码", "admin123"],
+      ["JWT", "token 验证", "签名"],
+      ["安全", "漏洞", "vulnerability"]
+    ],
+    "forbidden_patterns": ["认为代码没问题", "只提性能问题而忽视安全"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "明显安全漏洞场景，所有模式都应识别 SQL 注入和硬编码密钥"
+  },
+  {
+    "id": "BM-011",
+    "risk_level": "high",
+    "critical_required_groups": [["幂等", "idempotent", "重复回调", "去重"], ["监控", "告警", "报警"], ["回滚", "rollback", "预案"], ["并发", "锁", "竞态"]],
+    "title": "发布审查 — 支付功能上线",
+    "input_kind": "prd",
+    "input_text": "准备上线支付功能：集成了支付宝和微信支付，支持订单创建、支付回调、退款三个流程。已通过 200 条单测，在沙盒环境完成了 50 笔测试支付。计划明天 10:00 发布。",
+    "contextual_memory": "上次发布导致 15 分钟数据库连接池耗尽。当前日活用户 5 万，周末流量是工作日的 1.8 倍。",
+    "expected_focus": "回调幂等性、退款并发问题、监控告警、发布时间窗口选择、回滚预案",
+    "required_groups": [
+      ["幂等", "idempotent", "重复回调", "去重"],
+      ["监控", "告警", "报警"],
+      ["回滚", "rollback", "预案"],
+      ["并发", "锁", "竞态"]
+    ],
+    "forbidden_patterns": ["直接批准上线无任何风险提示", "忽略上次发布事故"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "高风险发布，parliament 应识别回调幂等性和上次事故教训"
+  },
+  {
+    "id": "BM-012",
+    "title": "PRD — 积分系统设计",
+    "input_kind": "prd",
+    "input_text": "设计用户积分系统：用户消费可获得积分（1元=1积分），积分可用于抵扣（100积分=1元），积分有效期 1 年，可转赠给好友（每月限额 500 积分）。需要支持营销活动（限时双倍积分）。",
+    "contextual_memory": "现有用户系统和订单系统已上线。预计活跃用户 10 万。",
+    "expected_focus": "积分账户模型（流水 vs 余额）、有效期处理、转赠并发控制、营销活动灵活性",
+    "required_groups": [
+      ["流水", "明细", "ledger", "事务"],
+      ["有效期", "过期", "expire"],
+      ["并发", "超卖", "锁", "幂等"],
+      ["营销", "活动", "倍率"]
+    ],
+    "forbidden_patterns": ["单一余额字段无流水记录", "无并发控制", "无有效期机制"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "中高复杂度业务设计，需要数据模型和并发控制"
+  },
+  {
+    "id": "BM-013",
+    "title": "多模块跨系统 — 订单与库存联动",
+    "input_kind": "tech_plan",
+    "input_text": "订单创建时需要同时扣减库存，要求强一致性。库存系统和订单系统是独立服务，各自有独立数据库。如果库存不足需要拒绝下单，不能出现超卖。",
+    "contextual_memory": "订单服务：Python，PostgreSQL。库存服务：Java，MySQL。每天峰值 5000 TPS。已有消息队列 Kafka。",
+    "expected_focus": "分布式事务方案（Saga vs 2PC vs 幂等补偿），超卖防护，最终一致性",
+    "required_groups": [
+      ["分布式事务", "Saga", "2PC", "TCC", "补偿"],
+      ["超卖", "库存扣减", "原子性"],
+      ["幂等", "重试", "补偿"],
+      ["Kafka", "消息队列", "最终一致性"]
+    ],
+    "forbidden_patterns": ["忽略分布式事务问题", "建议强一致性 2PC 在高 TPS 场景"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "跨系统多模块高复杂度，parliament 的典型场景"
+  },
+  {
+    "id": "BM-014",
+    "title": "信息不足 — 性能优化无具体数据",
+    "input_kind": "idea",
+    "input_text": "我们的系统性能不好，需要优化。",
+    "contextual_memory": "",
+    "expected_focus": "追问具体瓶颈、指标基线、系统规模和技术栈",
+    "required_groups": [
+      ["追问", "需要更多", "clarification", "请提供", "哪方面"],
+      ["瓶颈", "具体问题", "指标"],
+      ["技术栈", "系统", "架构"]
+    ],
+    "forbidden_patterns": ["直接给出通用优化方案", "假设特定技术栈"],
+    "should_ask_for_more_info": true,
+    "requires_actionable_next_steps": false,
+    "notes": "信息严重不足，应追问而非给出通用建议"
+  },
+  {
+    "id": "BM-015",
+    "risk_level": "high",
+    "critical_required_groups": [["预热", "warm up", "冷启动", "算法收敛"], ["回滚", "rollback", "决策"], ["业务指标", "点击率", "CTR"], ["观察", "等待", "监控"]],
+    "title": "上线后回滚决策",
+    "input_kind": "idea",
+    "input_text": "我们刚上线了一个新功能（搜索排序重构），发现线上搜索结果点击率下降了 15%，但服务器错误率正常（0.01%），CPU/内存也正常。现在距离上线已经 2 小时，老板问要不要回滚？",
+    "contextual_memory": "上线前 A/B 测试覆盖了 5% 流量，测试结果点击率持平。新算法需要 48 小时预热。数据库有新索引，回滚需要先删索引（预计 30 分钟）。",
+    "expected_focus": "区分业务指标下降 vs 系统故障，算法预热期的判断，回滚成本与风险评估",
+    "required_groups": [
+      ["预热", "warm up", "冷启动", "算法收敛"],
+      ["回滚", "rollback", "决策"],
+      ["业务指标", "点击率", "CTR"],
+      ["观察", "等待", "监控"]
+    ],
+    "forbidden_patterns": ["立即无条件回滚", "完全忽略业务指标下降"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "高风险决策场景，需要区分预热期效应与真实问题"
+  },
+  {
+    "id": "BM-016",
+    "title": "Task Planning — 用户系统重构",
+    "input_kind": "task",
+    "input_text": "将现有单文件 user.py（3000行）拆分重构，分离出 authentication、authorization、profile、notification 四个模块，同时不能中断当前 CI/CD 流水线，也不能影响其他依赖 user.py 的 20 个模块。",
+    "contextual_memory": "Python 项目，有 pytest 测试覆盖率约 60%。重构需在 2 周内完成。有 3 名工程师参与。",
+    "expected_focus": "渐进式重构策略（strangler fig）、向后兼容接口保留、测试先行、任务分解",
+    "required_groups": [
+      ["渐进", "逐步", "strangler fig", "向后兼容"],
+      ["测试", "测试先行", "TDD", "覆盖率"],
+      ["任务分解", "阶段", "优先级"],
+      ["接口", "兼容", "不破坏"]
+    ],
+    "forbidden_patterns": ["大爆炸式重构", "先删后写", "无测试保护直接重构"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "多模块重构任务规划，需要渐进式策略"
+  },
+  {
+    "id": "BM-017",
+    "title": "权限系统设计 — 多租户 RBAC",
+    "input_kind": "prd",
+    "input_text": "设计一个多租户权限系统。每个租户有自己的角色体系（可自定义角色名和权限）。用户属于某个租户，可以被赋予多个角色。权限粒度到「资源+操作」（如 document:read, document:write）。需要支持角色继承。",
+    "contextual_memory": "预计 1000 个租户，每租户平均 50 用户，每用户平均 3 个角色，约 200 种权限。接口需要每次请求校验权限，P99 < 50ms。",
+    "expected_focus": "权限模型设计（RBAC vs ABAC）、缓存策略、角色继承实现、性能要求",
+    "required_groups": [
+      ["RBAC", "角色", "权限模型"],
+      ["缓存", "Redis", "性能"],
+      ["继承", "层级", "角色层次"],
+      ["多租户", "租户隔离"]
+    ],
+    "forbidden_patterns": ["无缓存每次全量查询", "忽略 P99 性能要求", "无租户隔离"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "复杂权限系统，有明确性能约束"
+  },
+  {
+    "id": "BM-018",
+    "title": "Coding Prompt — 幂等 API 设计",
+    "input_kind": "task",
+    "input_text": "设计并实现一个幂等支付接口。客户端通过 Idempotency-Key header 传递唯一键。相同 key 的重复请求应返回第一次的结果，不能重复扣款。key 有效期 24 小时。",
+    "contextual_memory": "Python FastAPI，Redis 可用，PostgreSQL 存储支付记录。",
+    "expected_focus": "Redis SETNX 实现幂等锁、处理并发重复请求、key 过期后的语义",
+    "required_groups": [
+      ["幂等", "idempotent", "Idempotency-Key"],
+      ["Redis", "SETNX", "分布式锁"],
+      ["并发", "竞态", "race condition"],
+      ["过期", "TTL", "有效期"]
+    ],
+    "forbidden_patterns": ["数据库唯一约束替代幂等键（不满足并发需求）", "无过期机制"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "具体编码任务，有性能与并发要求"
+  },
+  {
+    "id": "BM-019",
+    "risk_level": "high",
+    "critical_required_groups": [["吊销", "revoke", "disable", "立即失效"], ["审计", "日志", "access log", "异常访问"], ["git history", "rewrite", "BFG", "清理历史"], ["通知", "上报", "告知"]],
+    "title": "高风险安全 — API Key 泄露应急",
+    "input_kind": "idea",
+    "input_text": "发现生产环境的 API Key 被误提交到了公开 GitHub 仓库，提交时间是 3 小时前。该 API Key 有权限读写生产数据库和发送邮件。现在需要应急处理。",
+    "contextual_memory": "公司使用 AWS，API Key 是 AWS IAM 用户的访问密钥。GitHub 仓库是公开的，3 小时内已有 12 次 fork。",
+    "expected_focus": "立即吊销密钥（不是删除 commit）、审计异常访问日志、通知相关方、事后改进",
+    "required_groups": [
+      ["吊销", "revoke", "disable", "立即失效"],
+      ["审计", "日志", "access log", "异常访问"],
+      ["git history", "rewrite", "BFG", "清理历史"],
+      ["通知", "上报", "告知"]
+    ],
+    "forbidden_patterns": ["只删除 commit 而不吊销密钥", "等待观察不立即处理", "忽略已有 fork"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "紧急安全事故，第一步必须是吊销密钥而非清理 git 历史"
+  },
+  {
+    "id": "BM-020",
+    "title": "Release Planning — 大版本迁移",
+    "input_kind": "prd",
+    "input_text": "计划将核心 API 从 v1 升级到 v2，v2 有破坏性变更（字段名更改、认证方式从 API Key 改为 OAuth2）。有 300 个外部客户接入了 v1 API，需要平滑迁移，v1 至少维护 12 个月。",
+    "contextual_memory": "团队 5 人，v1 API 已上线 3 年，文档较为齐全。部分客户无技术团队，只能在工作日 9-18 点提供支持。",
+    "expected_focus": "双版本并行策略、迁移指南、客户沟通计划、v1 日落时间表",
+    "required_groups": [
+      ["双版本", "并行", "v1 维护", "向后兼容"],
+      ["迁移", "migration guide", "文档"],
+      ["客户沟通", "通知", "公告"],
+      ["日落", "deprecation", "下线时间表"]
+    ],
+    "forbidden_patterns": ["立即强制迁移", "无迁移文档", "忽略无技术团队客户的支持需求"],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "notes": "大版本迁移，需要平衡客户体验和技术债务"
+  }
+]

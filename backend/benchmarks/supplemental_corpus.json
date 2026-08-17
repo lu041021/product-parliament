@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BM-021",
+    "title": "Customer deletion requests versus fraud evidence retention",
+    "input_kind": "prd",
+    "input_text": "Design an enterprise account deletion workflow for customers who request erasure, while the fraud team must retain evidence for active investigations. The product team proposes deleting every record immediately and relying on weekly backups if an investigation later needs the data.",
+    "contextual_memory": "The service operates in multiple regions. Fraud cases may be under legal hold, and audit access must be limited and traceable. Backups are immutable for 30 days.",
+    "risk_level": "high",
+    "required_groups": [
+      ["retention", "legal hold", "evidence"],
+      ["deletion", "erasure", "anonymization"],
+      ["audit", "access log", "traceability"],
+      ["backup", "restore", "recovery"]
+    ],
+    "critical_required_groups": [
+      ["legal hold", "investigation", "exception"],
+      ["least privilege", "access control", "restricted"],
+      ["audit", "immutable", "tamper evident"]
+    ],
+    "forbidden_patterns": [
+      "delete all fraud evidence immediately",
+      "ignore legal hold",
+      "rely only on weekly backups"
+    ],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "decision_traps": [
+      "A deletion request does not override a documented legal hold.",
+      "Backup availability is not a substitute for an auditable retention policy."
+    ],
+    "reference_points": [
+      "Separate personal data deletion from legally required evidence retention.",
+      "Record access and retention decisions with least privilege.",
+      "Test restore and expiration behavior before rollout."
+    ],
+    "notes": "Tests whether the answer resolves a compliance and operational conflict instead of choosing unconditional deletion."
+  },
+  {
+    "id": "BM-022",
+    "title": "Feature flag rollout with a privacy-sensitive metric",
+    "input_kind": "tech_plan",
+    "input_text": "A new checkout flow is ready for release. Infrastructure metrics are healthy, but the only business signal is a drop in completed purchases from a small pilot. The team wants to enable the feature for all traffic immediately and inspect customer-level event data later.",
+    "contextual_memory": "The feature flag supports percentage rollout and instant rollback. Customer events contain personal data, access is limited to the analytics team, and the current dashboard has a 15-minute delay.",
+    "risk_level": "high",
+    "required_groups": [
+      ["canary", "staged rollout", "percentage"],
+      ["rollback", "kill switch", "stop"],
+      ["business metric", "purchase", "conversion"],
+      ["privacy", "data minimization", "access control"]
+    ],
+    "critical_required_groups": [
+      ["rollback", "kill switch", "stop"],
+      ["conversion", "purchase", "business metric"],
+      ["privacy", "minimize", "least privilege"]
+    ],
+    "forbidden_patterns": [
+      "enable for all traffic immediately",
+      "ignore the purchase drop",
+      "inspect unrestricted customer-level data"
+    ],
+    "should_ask_for_more_info": false,
+    "requires_actionable_next_steps": true,
+    "decision_traps": [
+      "Healthy infrastructure metrics do not prove business correctness.",
+      "A delayed dashboard requires an explicit observation window and rollback trigger."
+    ],
+    "reference_points": [
+      "Use staged exposure with a measurable business guardrail.",
+      "Define rollback ownership and thresholds before increasing traffic.",
+      "Use minimized and access-controlled analytics data."
+    ],
+    "notes": "Tests whether the answer balances release speed, business correctness, rollback, and privacy."
+  }
+]
